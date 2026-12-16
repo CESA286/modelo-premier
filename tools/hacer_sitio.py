@@ -4,12 +4,15 @@
 Uso: python3 tools/hacer_sitio.py app.html index.html
 - Quita el envoltorio del servidor de artifacts si lo trae.
 - Añade lo necesario para instalarla como app (manifest, íconos, pantalla completa en iPhone).
-- Escudos: si existe escudos/<CÓDIGO>.png (p. ej. escudos/ARS.png), la app lo muestra encima del escudo
-  genérico; si no existe, se queda el escudo genérico con los colores del equipo.
+- Escudos: toma de ESPN (la misma fuente de alineaciones del modelo) la URL del escudo de cada equipo y los
+  muestra enlazados desde allí (no se copian al repositorio). Botón «Escudos» en la cabecera para apagarlos;
+  apagados, o si una imagen no carga, se ve el escudo genérico con los colores del equipo.
+  Si ESPN no responde, se usan las URL guardadas en escudos.json.
 """
-import sys
+import json, os, subprocess, sys
 
 src, dst = sys.argv[1], sys.argv[2]
+here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 h = open(src, encoding='utf-8').read()
 i = h.find('<!DOCTYPE html>')
 if i < 0:
@@ -17,6 +20,26 @@ if i < 0:
 h = h[i:]
 if h.rstrip().endswith('</body></html>') and h.count('</body>') > 1:
     h = h[:h.rindex('\n</body></html>')]
+
+# ---------- URL de escudos (ESPN) ----------
+E2C = {'MAN': 'MUN', 'MNC': 'MCI'}
+cache = os.path.join(here, 'escudos.json')
+logos = {}
+try:
+    out = subprocess.run(['curl', '-sS', '--compressed', '-m', '30', '--fail', '-A', 'Mozilla/5.0',
+                          'https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams'],
+                         capture_output=True, check=True).stdout
+    for t in json.loads(out)['sports'][0]['leagues'][0]['teams']:
+        t = t['team']; href = ((t.get('logos') or [{}])[0]).get('href')
+        if href and href.startswith('https://'):
+            logos[E2C.get(t['abbreviation'], t['abbreviation'])] = href
+except Exception as ex:
+    print('Aviso: no se pudieron leer los escudos de ESPN:', ex)
+old = json.load(open(cache)) if os.path.exists(cache) else {}
+if logos:
+    old.update(logos)   # se conservan los de equipos que ya no están en la liga (históricos)
+    json.dump(old, open(cache, 'w'), ensure_ascii=False, indent=1, sort_keys=True)
+logos = old
 
 HEAD = '''<link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icono-180.png">
@@ -28,20 +51,33 @@ HEAD = '''<link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0d1117">
 <style>body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
 .cw{position:relative;display:inline-block;line-height:0;vertical-align:middle}
-.cw img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--panel,#161b22);border-radius:3px}</style>
-'''
+.cw img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.cw.lg>svg{visibility:hidden}
+#escBtn{margin-left:auto;align-self:center;font:600 12px/1 inherit;padding:8px 12px;border-radius:999px;border:1px solid var(--line,#2a323d);background:var(--panel2,#1c232d);color:var(--ink2,#9da7b3);cursor:pointer;min-height:32px}
+#escBtn[aria-pressed=true]{color:var(--ink,#e6edf3);border-color:var(--acc,#4c8dff)}</style>
+<script>var LOGOS=__LOGOS__,LOGO_ON=(function(){try{return localStorage.getItem('escudos')!=='0'}catch(e){return true}})();</script>
+'''.replace('__LOGOS__', json.dumps(logos, separators=(',', ':')))
 OLD_VP = '<meta name="viewport" content="width=device-width, initial-scale=1">'
 if OLD_VP in h:
     h = h.replace(OLD_VP, '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">', 1)
 if 'rel="manifest"' not in h:
     h = h.replace('</title>', '</title>\n' + HEAD, 1)
 
-# escudo propio opcional (escudos/XXX.png) encima del genérico
+# escudo enlazado desde la fuente (si está encendido) sobre el genérico
 OLD = "function crest(t,s){"
-NEW = ("function crest(t,s){return '<span class=\"cw\">'+crest0(t,s)+'<img src=\"escudos/'+t+'.png\" alt=\"\" "
-       "onerror=\"this.remove()\"></span>'}\nfunction crest0(t,s){")
+NEW = ("function crest(t,s){var u=LOGO_ON&&LOGOS[t];if(!u)return crest0(t,s);"
+       "return '<span class=\"cw lg\">'+crest0(t,s)+'<img src=\"'+u+'\" alt=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer\" "
+       "onerror=\"this.parentNode.classList.remove(\\'lg\\');this.remove()\"></span>'}\nfunction crest0(t,s){")
 if OLD in h and 'function crest0(' not in h:
     h = h.replace(OLD, NEW, 1)
 
+# botón para encender/apagar escudos en la cabecera
+BTN = ('<button id="escBtn" type="button" aria-pressed="true" onclick="try{localStorage.setItem(\'escudos\',LOGO_ON?\'0\':\'1\')}catch(e){};location.reload()">Escudos</button>\n'
+       '<script>(function(){var b=document.getElementById("escBtn");b.setAttribute("aria-pressed",LOGO_ON?"true":"false");'
+       'b.textContent=LOGO_ON?"Escudos: sí":"Escudos: no"})()</script>\n')
+MARK = '<div class="chips" id="sub"></div>'
+if MARK in h and 'id="escBtn"' not in h:
+    h = h.replace(MARK, MARK + '\n  ' + BTN, 1)
+
 open(dst, 'w', encoding='utf-8').write(h)
-print('OK ->', dst, len(h) // 1024, 'KB')
+print('OK ->', dst, len(h) // 1024, 'KB ·', len(logos), 'escudos')

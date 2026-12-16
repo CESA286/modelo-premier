@@ -14,7 +14,11 @@
 <meta name="theme-color" content="#0d1117">
 <style>body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
 .cw{position:relative;display:inline-block;line-height:0;vertical-align:middle}
-.cw img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--panel,#161b22);border-radius:3px}</style>
+.cw img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.cw.lg>svg{visibility:hidden}
+#escBtn{margin-left:auto;align-self:center;font:600 12px/1 inherit;padding:8px 12px;border-radius:999px;border:1px solid var(--line,#2a323d);background:var(--panel2,#1c232d);color:var(--ink2,#9da7b3);cursor:pointer;min-height:32px}
+#escBtn[aria-pressed=true]{color:var(--ink,#e6edf3);border-color:var(--acc,#4c8dff)}</style>
+<script>var LOGOS={"BOU":"https://a.espncdn.com/i/teamlogos/soccer/500/349.png","ARS":"https://a.espncdn.com/i/teamlogos/soccer/500/359.png","AVL":"https://a.espncdn.com/i/teamlogos/soccer/500/362.png","BRE":"https://a.espncdn.com/i/teamlogos/soccer/500/337.png","BHA":"https://a.espncdn.com/i/teamlogos/soccer/500/331.png","CHE":"https://a.espncdn.com/i/teamlogos/soccer/500/363.png","COV":"https://a.espncdn.com/i/teamlogos/soccer/500/388.png","CRY":"https://a.espncdn.com/i/teamlogos/soccer/500/384.png","EVE":"https://a.espncdn.com/i/teamlogos/soccer/500/368.png","FUL":"https://a.espncdn.com/i/teamlogos/soccer/500/370.png","HUL":"https://a.espncdn.com/i/teamlogos/soccer/500/306.png","IPS":"https://a.espncdn.com/i/teamlogos/soccer/500/373.png","LEE":"https://a.espncdn.com/i/teamlogos/soccer/500/357.png","LIV":"https://a.espncdn.com/i/teamlogos/soccer/500/364.png","MCI":"https://a.espncdn.com/i/teamlogos/soccer/500/382.png","MUN":"https://a.espncdn.com/i/teamlogos/soccer/500/360.png","NEW":"https://a.espncdn.com/i/teamlogos/soccer/500/361.png","NFO":"https://a.espncdn.com/i/teamlogos/soccer/500/393.png","SUN":"https://a.espncdn.com/i/teamlogos/soccer/500/366.png","TOT":"https://a.espncdn.com/i/teamlogos/soccer/500/367.png"},LOGO_ON=(function(){try{return localStorage.getItem('escudos')!=='0'}catch(e){return true}})();</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -149,6 +153,9 @@ ul.clean{margin:0;padding-left:18px;color:var(--ink2)}ul.clean li{margin:2px 0}
   <div class="mark"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#9ec0ff" stroke-width="1.6" opacity=".55"/><path d="M3 16h26" stroke="#9ec0ff" stroke-width="1.2" opacity=".35"/><circle cx="16" cy="16" r="4" fill="none" stroke="#9ec0ff" stroke-width="1.2" opacity=".45"/><rect x="8" y="17" width="4" height="7" rx="1.2" fill="#6ea2ff"/><rect x="14" y="12" width="4" height="12" rx="1.2" fill="#9ec0ff"/><rect x="20" y="7" width="4" height="17" rx="1.2" fill="#ffffff"/></svg></div>
   <div class="ttl"><div class="eb">Modelo predictivo · 2026-27</div><h1>Premier League <span>Analytics</span></h1></div>
   <div class="chips" id="sub"></div>
+  <button id="escBtn" type="button" aria-pressed="true" onclick="try{localStorage.setItem('escudos',LOGO_ON?'0':'1')}catch(e){};location.reload()">Escudos</button>
+<script>(function(){var b=document.getElementById("escBtn");b.setAttribute("aria-pressed",LOGO_ON?"true":"false");b.textContent=LOGO_ON?"Escudos: sí":"Escudos: no"})()</script>
+
 </div></header>
 <nav><div class="in">
   <button data-v="jornada" class="on">Jornada</button>
@@ -765,7 +772,7 @@ function drawSet(j){var fx=upcoming().filter(function(f){return f.j===j}),ps=fx.
  ps.sort(function(a,b){return b.p-a.p}).slice(0,N).forEach(function(x){set[x.k]=1});return{set:set,N:N,sum:sum,n:fx.length}}
 /* Distintivos propios: escudo genérico con los colores de cada club y su abreviatura (no son los escudos oficiales). */
 var CREST={ARS:['#EF0107','#FFFFFF'],AVL:['#670E36','#95BFE5'],BOU:['#DA291C','#111111'],BRE:['#E30613','#FFFFFF'],BHA:['#0057B8','#FFFFFF'],BUR:['#6C1D45','#99D6EA'],CHE:['#034694','#FFFFFF'],COV:['#6CABDD','#FFFFFF'],CRY:['#1B458F','#C4122E','#FFFFFF'],EVE:['#003399','#FFFFFF'],FUL:['#FFFFFF','#111111'],HUL:['#F5A12D','#111111'],IPS:['#0044A9','#FFFFFF'],LEE:['#FFFFFF','#1D428A'],LIV:['#C8102E','#FFFFFF'],MCI:['#6CABDD','#1C2C5B'],MUN:['#DA291C','#FBE122'],NEW:['#241F20','#FFFFFF'],NFO:['#DD0000','#FFFFFF'],SUN:['#EB172B','#FFFFFF'],TOT:['#FFFFFF','#132257'],WHU:['#7A263A','#1BB1E7'],WOL:['#FDB913','#231F20'],LEI:['#003090','#FDBE11'],SOU:['#D71920','#FFFFFF'],LUT:['#F78F1E','#002D62'],SHU:['#EE2737','#FFFFFF']};
-function crest(t,s){return '<span class="cw">'+crest0(t,s)+'<img src="escudos/'+t+'.png" alt="" onerror="this.remove()"></span>'}
+function crest(t,s){var u=LOGO_ON&&LOGOS[t];if(!u)return crest0(t,s);return '<span class="cw lg">'+crest0(t,s)+'<img src="'+u+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove(\'lg\');this.remove()"></span>'}
 function crest0(t,s){var c=CREST[t]||['#888888','#FFFFFF'];s=s||20;return '<svg class="crest" width="'+s+'" height="'+Math.round(s*1.1)+'" viewBox="0 0 20 22" aria-hidden="true"><path d="M10 1.2 18.8 4v7c0 5-3.6 8.6-8.8 9.9C4.8 19.6 1.2 16 1.2 11V4z" fill="'+c[0]+'" stroke="'+c[1]+'" stroke-width="1.6"/><path d="M10 1.2 18.8 4v7c0 5-3.6 8.6-8.8 9.9C4.8 19.6 1.2 16 1.2 11V4z" fill="none" stroke="rgba(0,0,0,.25)" stroke-width=".5"/><text x="10" y="13.6" text-anchor="middle" font-size="6.2" font-weight="800" font-family="system-ui,sans-serif" fill="'+(c[2]||c[1])+'">'+t+'</text></svg>'}
 function tn(t,b){return crest(t)+(b?'<b>'+NAMES[t]+'</b>':NAMES[t])}
 var STL={i:'lesionado',s:'sancionado',u:'no disponible',n:'no disponible',d:'duda'};
