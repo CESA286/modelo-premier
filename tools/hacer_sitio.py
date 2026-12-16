@@ -35,6 +35,16 @@ try:
             logos[E2C.get(t['abbreviation'], t['abbreviation'])] = href
 except Exception as ex:
     print('Aviso: no se pudieron leer los escudos de ESPN:', ex)
+# logo de la liga (versión para fondo oscuro, como la cabecera)
+try:
+    out = subprocess.run(['curl', '-sS', '--compressed', '-m', '30', '--fail', '-A', 'Mozilla/5.0',
+                          'https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard'],
+                         capture_output=True, check=True).stdout
+    for x in json.loads(out)['leagues'][0].get('logos', []):
+        if 'dark' in (x.get('rel') or []) and x.get('href', '').startswith('https://'):
+            logos['_LIGA'] = x['href']
+except Exception as ex:
+    print('Aviso: no se pudo leer el logo de la liga de ESPN:', ex)
 old = json.load(open(cache)) if os.path.exists(cache) else {}
 if logos:
     old.update(logos)   # se conservan los de equipos que ya no están en la liga (históricos)
@@ -53,6 +63,8 @@ HEAD = '''<link rel="manifest" href="manifest.webmanifest">
 .cw{position:relative;display:inline-block;line-height:0;vertical-align:middle}
 .cw img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .cw.lg>svg{visibility:hidden}
+#ligaLogo{width:100%;height:100%;object-fit:contain;padding:3px}
+.mark.lg>svg{display:none}
 #escBtn{margin-left:auto;align-self:center;font:600 12px/1 inherit;padding:8px 12px;border-radius:999px;border:1px solid var(--line,#2a323d);background:var(--panel2,#1c232d);color:var(--ink2,#9da7b3);cursor:pointer;min-height:32px}
 #escBtn[aria-pressed=true]{color:var(--ink,#e6edf3);border-color:var(--acc,#4c8dff)}</style>
 <script>var LOGOS=__LOGOS__,LOGO_ON=(function(){try{return localStorage.getItem('escudos')!=='0'}catch(e){return true}})();</script>
@@ -78,6 +90,12 @@ BTN = ('<button id="escBtn" type="button" aria-pressed="true" onclick="try{local
 MARK = '<div class="chips" id="sub"></div>'
 if MARK in h and 'id="escBtn"' not in h:
     h = h.replace(MARK, MARK + '\n  ' + BTN, 1)
+
+# logo de la liga en la cabecera (enlazado desde la fuente; se apaga con el mismo botón)
+MK = '<div class="mark">'
+if MK in h and 'id="ligaLogo"' not in h:
+    h = h.replace(MK, MK + '<script>if(LOGO_ON&&LOGOS._LIGA)document.write(\'<img id="ligaLogo" src="\'+LOGOS._LIGA+\'" alt="Premier League" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove(&quot;lg&quot;);this.remove()">\');'
+                  'if(LOGO_ON&&LOGOS._LIGA)document.currentScript.parentNode.classList.add("lg")</script>', 1)
 
 open(dst, 'w', encoding='utf-8').write(h)
 print('OK ->', dst, len(h) // 1024, 'KB ·', len(logos), 'escudos')
