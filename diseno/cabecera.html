@@ -1,0 +1,12 @@
+<header class="sup"><div class="lg0" data-logo></div><b>Modelo Premier</b><span id="supF"></span></header>
+<nav class="rail" aria-label="Secciones"><div class="lg0" data-logo></div>
+<button data-v="jornada" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Jornada</button>
+<button data-v="equipos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 19.5 6v6c0 4.3-3 7.300-7.500 8.800C7.500 19.300 4.500 16.300 4.500 12V6z"/></svg>Equipos</button>
+<button data-v="liga"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Tabla</button>
+<button data-v="historico" class="solo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 12a8.500 8.500 0 1 0 2.700-6.200L3.500 8.300M3.500 3.800v4.500H8M12 7.500V12l3 2"/></svg>Histórico</button>
+<button data-v="apuestas" class="solo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.500h14v17l-2.300-1.600-2.400 1.600-2.300-1.600-2.300 1.600-2.400-1.600L5 20.500zM9 8.500h6M9 12.500h6"/></svg>Apuestas</button>
+<button data-v="modelo" class="solo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>Modelo</button>
+<button data-v="mas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Más</button>
+</nav>
+<div class="oculto"><div class="chips" id="sub"></div><div id="subnav"></div></div>
+<script>[].forEach.call(document.querySelectorAll('[data-logo]'),function(d){var g='<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="3" y="11" width="15" height="10" rx="2" fill="currentColor"/><rect x="20" y="11" width="9" height="10" rx="2" fill="currentColor" opacity=".45"/></svg>';d.innerHTML=g;if(LOGO_ON&&LOGOS._LIGA){var i=new Image();i.referrerPolicy='no-referrer';i.alt='Premier League';i.onload=function(){d.innerHTML='';d.appendChild(i)};i.src=LOGOS._LIGA}})</script>

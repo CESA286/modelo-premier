@@ -120,5 +120,24 @@ if MK in h and 'id="ligaLogo"' not in h:
     h = h.replace(MK, MK + '<script>if(LOGO_ON&&LOGOS._LIGA)document.write(\'<img id="ligaLogo" src="\'+LOGOS._LIGA+\'" alt="Premier League" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove(&quot;lg&quot;);this.remove()">\');'
                   'if(LOGO_ON&&LOGOS._LIGA)document.currentScript.parentNode.classList.add("lg")</script>', 1)
 
+# ---------- diseño «La franja» (carpeta diseno/): cabecera y navegación propias, hoja de estilo y vistas nuevas ----------
+def leer(n):
+    return open(os.path.join(here, 'diseno', n), encoding='utf-8').read()
+try:
+    import hashlib
+    a, b = h.index('<header class="top">'), h.index('</nav>') + 6
+    fin = 'window.__PL={P:'
+    if fin not in h:
+        raise ValueError('no encuentro el final del código de la app')
+    n = h[:a] + leer('cabecera.html') + h[b:]
+    v = hashlib.md5((leer('estilo.css') + leer('app.js')).encode()).hexdigest()[:8]
+    k = n.rindex(fin)
+    n = n[:k] + leer('app.js') + n[k:]
+    n = n.replace('</head>', '<link rel="preload" href="fuentes/sofia-sans.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="diseno/estilo.css?v=' + v + '">\n</head>', 1)
+    n = n.replace('<html lang="es">', '<html lang="es" class="boot">', 1).replace('content="#0d1117"', 'content="#1f2124"', 1)
+    h = n
+except Exception as ex:
+    print('Aviso: no se pudo aplicar el diseño nuevo; se deja el anterior:', ex)
+
 open(dst, 'w', encoding='utf-8').write(h)
 print('OK ->', dst, len(h) // 1024, 'KB ·', len(logos), 'escudos')
