@@ -130,9 +130,21 @@ try:
     if fin not in h:
         raise ValueError('no encuentro el final del código de la app')
     n = h[:a] + leer('cabecera.html') + h[b:]
-    v = hashlib.md5((leer('estilo.css') + leer('app.js')).encode()).hexdigest()[:8]
+    v = hashlib.md5((leer('estilo.css') + leer('app.js') + leer('equipos.js')).encode()).hexdigest()[:8]
     k = n.rindex(fin)
-    n = n[:k] + leer('app.js') + n[k:]
+    # datos de la sección Equipos; si no se pueden generar, se conservan los que ya tenía el sitio
+    eq = None
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import equipos
+        eq = json.dumps(equipos.datos(os.path.join(os.path.dirname(os.path.abspath(src)), 'cache')), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    except Exception as ex:
+        print('Aviso: no se pudieron generar los datos de Equipos; se dejan los anteriores:', ex)
+        if os.path.exists(dst):
+            import re
+            m = re.search(r'\nvar EQ=(.*?);\n', open(dst, encoding='utf-8').read())
+            eq = m.group(1) if m else None
+    n = n[:k] + '\nvar EQ=' + (eq or 'null') + ';\n' + leer('app.js').replace('/*EQUIPOS*/', leer('equipos.js')) + n[k:]
     n = n.replace('</head>', '<link rel="preload" href="fuentes/sofia-sans.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="diseno/estilo.css?v=' + v + '">\n</head>', 1)
     n = n.replace('<html lang="es">', '<html lang="es" class="boot">', 1).replace('content="#0d1117"', 'content="#1f2124"', 1)
     h = n

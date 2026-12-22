@@ -82,10 +82,10 @@ function partido(){var r=CURM,h=r.h,a=r.a,mk=r.mk,p=par(h,a),R=D.documentElement
  var z=ODDS[h+a],v='';if(z&&z.max){var P3=[mk.H,mk.D,mk.A],g=P3.map(function(x,i){return x*z.max[i]-1}),b=g.indexOf(Math.max.apply(null,g)),nm=b===0?NAMES[h]:b===1?'el empate':NAMES[a];
   v=g[b]>.05?'<button class="val"><span><b>'+(b===1?'El empate':'Que gane '+nm)+' paga '+fmt(z.max[b],2)+'</b>'+(z.mb?' en '+esc(z.mb[b]):'')+'. Para el modelo, lo justo sería '+odd(P3[b])+'.</span>'+FL+'</button>':'<button class="val nada"><span>Las cuotas están en su precio: ninguna paga claramente de más.</span>'+FL+'</button>'}
  var nuevo=h+a!==ult;ult=h+a;var pos=function(t){return TAB[t]?TAB[t].pos+'.º con '+TAB[t].all.Pts+' puntos':''};
- mh.innerHTML='<div class="mtop"><button class="ic volver" aria-label="Volver a la jornada">'+FLI+'</button><span>'+(fj?'Jornada '+fj.j+', '+w.dia.toLowerCase()+(w.h?', '+w.h:''):'Partido sin fecha cargada')+'</span></div><div class="duo"><div>'+crest(h,54)+'<strong>'+NAMES[h]+'</strong><small>'+pos(h)+'</small></div><div>'+crest(a,54)+'<strong>'+NAMES[a]+'</strong><small>'+pos(a)+'</small></div></div>'+franja(mk,p,nuevo?'abre':'')+
+ mh.innerHTML='<div class="mtop"><button class="ic volver" aria-label="Volver a la jornada">'+FLI+'</button><span>'+(fj?'Jornada '+fj.j+', '+w.dia.toLowerCase()+(w.h?', '+w.h:''):'Partido sin fecha cargada')+'</span></div><div class="duo"><div><button class="ir" data-eq="'+h+'">'+crest(h,54)+'<strong>'+NAMES[h]+'</strong><small>'+pos(h)+'</small></button></div><div><button class="ir" data-eq="'+a+'">'+crest(a,54)+'<strong>'+NAMES[a]+'</strong><small>'+pos(a)+'</small></button></div></div>'+franja(mk,p,nuevo?'abre':'')+
   '<div class="ver"><h1 class="tt1">'+j.t+'</h1><p>'+j.s+'</p></div><dl class="dts"><div><dt>Marcador típico</dt><dd>'+e.sc+'</dd></div><div><dt>Más de 2.5 goles</dt><dd>'+pct(mk.over(mk.tot,2.5),0)+'</dd></div><div><dt>Ambos anotan</dt><dd>'+pct(mk.btts,0)+'</dd></div><div><dt>Goles esperados</dt><dd>'+fmt(r.lh,1)+' – '+fmt(r.la,1)+'</dd></div></dl>'+v;
  if(nuevo&&!ancho.matches)verP(0);marcar();bordes()}
-mh.addEventListener('click',function(e){if(e.target.closest('.volver')){if(history.state&&history.state.d)history.back();else go('jornada')}else if(e.target.closest('.val'))verP(5)});
+mh.addEventListener('click',function(e){var q=e.target.closest('[data-eq]');if(q){$('tmSel').value=q.dataset.eq;renderTeam();go('equipos');scrollTo(0,0);return}if(e.target.closest('.volver')){if(history.state&&history.state.d)history.back();else go('jornada')}else if(e.target.closest('.val'))verP(5)});
 luHz=function(){var b=$('v-partido').clientWidth;return(b?b-80:Math.min(innerWidth,1200)-60)>=520};
 var rm0=renderMatch;renderMatch=function(){rm0();partido()};
 /* las claves no repiten lo que ya dice la cabecera del partido */
@@ -96,9 +96,12 @@ CUR.slice().sort(function(a,b){return NAMES[a]<NAMES[b]?-1:1}).forEach(function(
 s20.onclick=function(e){var b=e.target.closest('button');if(b){$('tmSel').value=b.dataset.t;renderTeam()}};$('tmSel').classList.add('oculto');
 var tq=el('div','tcol');['.sel-head','#tmMeta','#tmTags'].forEach(function(q){tq.appendChild(tc.querySelector(q))});tc.insertBefore(tq,tc.firstChild);
 ve.insertBefore(s20,tc);
-pestanas(ve,[['Resultados',['tmRes','tmFix'],2],['Números',['tmSplit']],['Plantel',['tmInj']],['Historia',['tmHist']]],[s20,tc]);
-[tc,s20].forEach(function(x){ve.insertBefore(x,ve.querySelector('.pst'))});ve.insertBefore(s20,tc);tc.style.marginBottom='6px';
-function equipo(){var t=$('tmSel').value;ve.style.setProperty('--kt',kits(t)[0]);ve.style.setProperty('--ktt',tinta(kits(t)[0]));[].forEach.call(s20.children,function(b){b.setAttribute('aria-pressed',b.dataset.t===t)});bordes()}
+var equipoX=function(){};
+if(EQ){
+/*EQUIPOS*/
+}else{pestanas(ve,[['Resultados',['tmRes','tmFix'],2],['Números',['tmSplit']],['Plantel',['tmInj']],['Historia',['tmHist']]],[s20,tc]);
+[tc,s20].forEach(function(x){ve.insertBefore(x,ve.querySelector('.pst'))});ve.insertBefore(s20,tc);tc.style.marginBottom='6px';}
+function equipo(){var t=$('tmSel').value;ve.style.setProperty('--kt',kits(t)[0]);ve.style.setProperty('--ktt',tinta(kits(t)[0]));[].forEach.call(s20.children,function(b){b.setAttribute('aria-pressed',b.dataset.t===t)});equipoX();bordes()}
 var rt0=renderTeam;renderTeam=function(){rt0();equipo()};$('tmSel').addEventListener('change',equipo);
 /* ================= TABLA, HISTÓRICO, APUESTAS, MODELO ================= */
 function titulo(v,t){var e=el('div','enc','<h1 class="tt1">'+t+'</h1>');$(v).insertBefore(e,$(v).firstChild);return e}
