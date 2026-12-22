@@ -130,7 +130,7 @@ try:
     if fin not in h:
         raise ValueError('no encuentro el final del código de la app')
     n = h[:a] + leer('cabecera.html') + h[b:]
-    v = hashlib.md5((leer('estilo.css') + leer('app.js') + leer('equipos.js')).encode()).hexdigest()[:8]
+    v = hashlib.md5((leer('estilo.css') + leer('app.js') + leer('equipos.js') + leer('junta.js') + leer('boleto.js')).encode()).hexdigest()[:8]
     k = n.rindex(fin)
     # datos de la sección Equipos; si no se pueden generar, se conservan los que ya tenía el sitio
     eq = None
@@ -144,7 +144,18 @@ try:
             import re
             m = re.search(r'\nvar EQ=(.*?);\n', open(dst, encoding='utf-8').read())
             eq = m.group(1) if m else None
-    n = n[:k] + '\nvar EQ=' + (eq or 'null') + ';\n' + leer('app.js').replace('/*EQUIPOS*/', leer('equipos.js')) + n[k:]
+    # historial por mercado (repite el modelo semana a semana, unos 30 s); si falla, se conserva el anterior
+    hm = None
+    try:
+        import mercados
+        hm = json.dumps(mercados.datos(os.path.abspath(src), os.path.join(os.path.dirname(os.path.abspath(src)), 'cache')), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    except Exception as ex:
+        print('Aviso: no se pudo calcular el historial por mercado; se deja el anterior:', ex)
+        if os.path.exists(dst):
+            import re
+            m = re.search(r'\nvar HM=(.*?);\n', open(dst, encoding='utf-8').read())
+            hm = m.group(1) if m else None
+    n = n[:k] + '\nvar EQ=' + (eq or 'null') + ';\nvar HM=' + (hm or 'null') + ';\n' + leer('app.js').replace('/*EQUIPOS*/', leer('equipos.js')).replace('/*BOLETO*/', leer('junta.js') + leer('boleto.js')) + n[k:]
     n = n.replace('</head>', '<link rel="preload" href="fuentes/sofia-sans.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="diseno/estilo.css?v=' + v + '">\n</head>', 1)
     n = n.replace('<html lang="es">', '<html lang="es" class="boot">', 1).replace('content="#0d1117"', 'content="#1f2124"', 1)
     h = n

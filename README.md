@@ -8,3 +8,5 @@ App web del modelo de probabilidades de la Premier League (Dixon-Coles + mercado
 - `diseno/`: diseño «La franja» (estilo, cabecera y vistas). `hacer_sitio.py` lo aplica en cada actualización; si algo falla, deja el diseño anterior.
 - `fuentes/`: Sofia Sans (licencia SIL OFL 1.1).
 - `tools/equipos.py` y `diseno/equipos.js`: sección Equipos (calendario de todas las competiciones, estadísticas y jugadores; ESPN, Fantasy y football-data, sin gastar créditos).
+- `diseno/boleto.js` y `diseno/junta.js`: «Mi boleto» (probabilidad y momio justo de un parlay; las selecciones del mismo partido usan la relación medida con `tools/correlaciones.py`) e «Histórico, Por mercado».
+- `tools/mercados.py` y `tools/mercados.js`: repiten el modelo semana a semana para medir cada mercado. `hacer_sitio.py` lo ejecuta en cada actualización (unos 30 s, sin créditos); si falla, deja el historial anterior.
