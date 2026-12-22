@@ -130,7 +130,7 @@ try:
     if fin not in h:
         raise ValueError('no encuentro el final del código de la app')
     n = h[:a] + leer('cabecera.html') + h[b:]
-    v = hashlib.md5((leer('estilo.css') + leer('app.js') + leer('equipos.js') + leer('junta.js') + leer('boleto.js')).encode()).hexdigest()[:8]
+    v = hashlib.md5((leer('estilo.css') + leer('app.js') + leer('equipos.js') + leer('junta.js') + leer('boleto.js') + leer('registro.js')).encode()).hexdigest()[:8]
     k = n.rindex(fin)
     # datos de la sección Equipos; si no se pueden generar, se conservan los que ya tenía el sitio
     eq = None
@@ -155,7 +155,25 @@ try:
             import re
             m = re.search(r'\nvar HM=(.*?);\n', open(dst, encoding='utf-8').read())
             hm = m.group(1) if m else None
-    n = n[:k] + '\nvar EQ=' + (eq or 'null') + ';\nvar HM=' + (hm or 'null') + ';\n' + leer('app.js').replace('/*EQUIPOS*/', leer('equipos.js')).replace('/*BOLETO*/', leer('junta.js') + leer('boleto.js')) + n[k:]
+    # registro real: pronóstico y cuota guardados antes de cada partido (en la página y en registro.json; se unen los dos)
+    reg = []
+    rj = os.path.join(here, 'registro.json')
+    if os.path.exists(rj):
+        reg += json.load(open(rj, encoding='utf-8'))
+    if os.path.exists(dst):
+        import re
+        m = re.search(r'\nvar REG=(\[.*?\]);\n', open(dst, encoding='utf-8').read())
+        reg += json.loads(m.group(1)) if m else []
+    try:
+        import mercados
+        reg = mercados.registro(os.path.abspath(src), reg)
+        with open(rj, 'w', encoding='utf-8') as f:
+            f.write('[\n' + ',\n'.join(json.dumps(r, ensure_ascii=False, separators=(',', ':')) for r in reg) + '\n]\n')
+        print('Registro:', len(reg), 'pronósticos guardados')
+    except Exception as ex:
+        print('Aviso: no se pudieron guardar los pronósticos nuevos; se conserva el registro anterior:', ex)
+    n = n[:k] + '\nvar REG=' + json.dumps(reg, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';\nvar EQ=' + (eq or 'null') + ';\nvar HM=' + (hm or 'null') + ';\n' + leer('app.js').replace('/*EQUIPOS*/', leer('equipos.js')).replace('/*BOLETO*/', leer('junta.js') + leer('boleto.js') + leer('registro.js')) + n[k:]
+    n = n.replace('>VALOR<', '>Paga más<')
     n = n.replace('</head>', '<link rel="preload" href="fuentes/sofia-sans.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="diseno/estilo.css?v=' + v + '">\n</head>', 1)
     n = n.replace('<html lang="es">', '<html lang="es" class="boot">', 1).replace('content="#0d1117"', 'content="#1f2124"', 1)
     h = n

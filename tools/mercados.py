@@ -24,6 +24,34 @@ def resumen(L):
         return [len(q), round(sum(z[0] for z in q) / len(q), 3), round(sum(z[1] for z in q) / len(q), 3)] if q else [0, 0, 0]
     return b, sum(ll(p, y) for p, y in L), sum(ll(b, y) for _, y in L), [tramo(.5, .6), tramo(.6, .7), tramo(.7, .8), tramo(.8, 1.01)]
 
+def dinero(W):
+    """Una unidad por cada selección en la que probabilidad x cuota de cierre supera 1; y error de Brier frente a las casas."""
+    G = {'res': [[], [], []], 'gt': [[], [], []]}
+    for w in W:
+        o = w['o']; e = {n: (p, y) for n, p, y in w['e']}
+        if len(o) < 5 or not all(x and x > 1 for x in o): continue
+        s = sum(1 / x for x in o[:3]); g = G['res']; tr = [e[c] for c in ('1', 'X', '2')]
+        g[1].append(sum((p - y) ** 2 for p, y in tr)); g[2].append(sum((1 / x / s - y) ** 2 for x, (_, y) in zip(o, tr)))
+        g[0] += [x - 1 if y else -1 for x, (p, y) in zip(o, tr) if p * x > 1]
+        p, y = e['g2.5']; g = G['gt']; q = (1 / o[3]) / (1 / o[3] + 1 / o[4]); g[1].append((p - y) ** 2); g[2].append((q - y) ** 2)
+        g[0] += [x - 1 if v else -1 for x, a, v in ((o[3], p, y), (o[4], 1 - p, 1 - y)) if a * x > 1]
+    out = {}
+    for k, (L, a, b) in G.items():
+        n = len(L); m = sum(L) / n if n else 0; se = math.sqrt(sum((x - m) ** 2 for x in L)) / n if n else 0
+        out[k] = {'n': n, 'ok': sum(x > 0 for x in L), 'u': round(sum(L), 2), 'r': round(100 * m, 1), 'e': round(196 * se, 1), 'bm': round(sum(a) / len(a), 4), 'bk': round(sum(b) / len(b), 4)}
+    return out
+
+def registro(app, viejo):
+    """Añade al registro los pronósticos de los partidos que aún no empiezan. Lo ya guardado no se toca."""
+    import datetime
+    N = json.loads(subprocess.run(['node', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mercados.js'), app, os.devnull, 'registro'], capture_output=True, check=True, timeout=200).stdout)
+    ahora = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'); R = {}
+    for r in viejo: R.setdefault((r['h'], r['a'], r['c']), r)
+    for r in N:
+        k = (r['h'], r['a'], r['c'])
+        if r['t'] > ahora and k not in R: r['g'] = ahora; R[k] = r
+    return sorted(R.values(), key=lambda r: (r['t'], r['h'], r['c']))
+
 def datos(app, cache):
     xg = []
     for r in csv.DictReader(open(os.path.join(cache, 'E0_2627.csv'), encoding='utf-8-sig')):
@@ -46,4 +74,4 @@ def datos(app, cache):
         for i in range(4):
             c = sum(t[i][0] for t in T); tr.append([c] + [round(sum(t[i][0] * t[i][j] for t in T) / c, 3) if c else 0 for j in (1, 2)])
         out[k] = {'n': nom, 's': round(100 * (1 - A / B), 1), 't': tr, 'l': LS}
-    return {'n': len(W), 'd': W[0]['d'], 'a': W[-1]['d'], 'f': out}
+    return {'m': dinero(W), 'n': len(W), 'd': W[0]['d'], 'a': W[-1]['d'], 'f': out}

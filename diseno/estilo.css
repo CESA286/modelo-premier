@@ -254,3 +254,8 @@ details summary::before{content:"";width:8px;height:8px;border-right:2px solid;b
 .esp{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;margin:0;padding:0 16px 8px}.esp div{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding:9px 0}.esp dt{font-size:14px;color:var(--ink2);line-height:1.2}.esp dd{margin:0;font:750 21px/1 var(--num)}
 @media(min-width:700px){.esp{padding:0 20px 10px}}
 .mx{align-content:start}
+/* ---- dinero y registro ---- */
+.din{width:100%}.din small{display:block;font-size:13px;color:var(--ink2);font-weight:400}.din td{vertical-align:top}.din+.hmn,.din+p{margin:10px 0 0}.hmd.uno{grid-template-columns:minmax(0,1fr);gap:10px}.sip td{font-weight:700}.rgf>summary{padding-bottom:11px}
+tr.value td{background:none}
+.din td.l,.din th.l,.hmd.uno td.l{white-space:normal}
+@media(max-width:699px){.hmd.uno{padding-left:0}.din th,.din td,.hmd.uno th,.hmd.uno td{padding-left:4px;padding-right:4px}}
