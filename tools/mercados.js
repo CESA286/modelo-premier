@@ -6,6 +6,7 @@ let a = src.indexOf('(function(){\nvar $=function'), b = src.indexOf('\nfunction
 if (a < 0 || b < 0) throw new Error('no encuentro el código del modelo');
 const cuerpo = src.slice(0, a) + src.slice(a + '(function(){'.length, b);
 const nada = new Proxy(function () { return nada }, { get: (t, k) => k === Symbol.toPrimitive ? () => '' : k === 'length' ? 0 : k === 'options' ? [] : nada, set: () => true, apply: () => nada });
+const JUNTA = fs.readFileSync(require('path').join(__dirname, '../diseno/junta.js'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 const pie = `
 ;simulate=function(){return {}};
 var TODO=MATCHES.slice().sort(function(x,y){return x[0]<y[0]?-1:x[0]>y[0]?1:0}),PRI26=PRI,OUT=[];
@@ -31,13 +32,14 @@ function correr(desde,hasta,pri,equipos){
    var ex=ev;ev=[];for(var q_=1.5;q_<20;q_++){if(q_>5){add('th'+q_,S,z[0],z[1],hh(q_));add('ta'+q_,S,z[0],z[1],aa(q_))}if(q_<7){add('sh'+q_,T,z[2],z[3],hh(q_));add('sa'+q_,T,z[2],z[3],aa(q_))}if(q_<8){add('ch'+q_,C,z[4],z[5],hh(q_));add('ca'+q_,C,z[4],z[5],aa(q_))}}[.5,1.5,2.5].forEach(function(l){add('gh'+l,r.M,x,y,hh(l));add('ga'+l,r.M,x,y,aa(l))});var fx=ev;ev=ex;
    OUT.push({f:fx,z:iz,o:z.slice(6,11),d:m[0],h:m[1],a:m[2],e:ev,sh:r.sh,so:r.sot,g:[r.lh,r.la],ov:mk?mk.ov:null})})})}
 var eq=function(d,f){var o={};TODO.forEach(function(m){if(m[0]>=d&&m[0]<f)o[m[1]]=o[m[2]]=1});return Object.keys(o)};
-if(REGISTRO){rebuild();var MS={ene:0,feb:1,mar:2,abr:3,may:4,jun:5,jul:6,ago:7,sep:8,oct:9,nov:10,dic:11},ya={};S26.forEach(function(m){ya[m[1]+m[2]]=1});
+if(REGISTRO){rebuild();${JUNTA}var MS={ene:0,feb:1,mar:2,abr:3,may:4,jun:5,jul:6,ago:7,sep:8,oct:9,nov:10,dic:11},ya={};S26.forEach(function(m){ya[m[1]+m[2]]=1});
  return FIX.filter(function(f){return !ya[f.h+f.a]&&ODDS[f.h+f.a]&&ODDS[f.h+f.a].avg}).map(function(f){var z=ODDS[f.h+f.a],q=/^\\S+ (\\d+) (\\w{3})(?: · (\\d+):(\\d+))?/.exec(f.d);if(!q||!q[3])return null;var mo=MS[q[2]],t=Date.UTC(+START.slice(0,4)+(mo<6?1:0),mo,+q[1],+q[3]+6,+q[4]),g=function(t,k){return INJ[t]?INJ[t][k]:0};
   var r=predict(f.h,f.a,{mkt:mktFor(f.h,f.a),hAtk:g(f.h,'atk'),hDef:g(f.h,'def'),aAtk:g(f.a,'atk'),aDef:g(f.a,'def')}),R=function(a,d){return a.map(function(v){return +v.toFixed(d)})},u=z.ou||[null,null,null,null];
-  return{h:f.h,a:f.a,j:f.j,t:new Date(t).toISOString().slice(0,16)+'Z',c:UPD.at,p:R([r.mk.H,r.mk.D,r.mk.A,r.mk.over(r.mk.tot,2.5),r.mk.btts],4),s:R([r.mlh,r.mla],3),e:R(r.sot.concat(r.sh,r.ce,r.cd),2),o:z.avg.concat(u.slice(0,2)),x:(z.max||[null,null,null]).concat(u.slice(2,4)),b:z.mb||null,n:z.nb||null}}).filter(Boolean)}
+  var cs=(CODS||{})[f.h+f.a],pc={};if(cs){var XM={g:r.M,c:PLModel.cornerModel(r.ce[0],r.ce[1],CBASE).M};cs.forEach(function(c){pc[c]=+junta(XM,[{f:c[0],c:c.slice(1)}]).toFixed(4)})}
+  return{m:pc,h:f.h,a:f.a,j:f.j,t:new Date(t).toISOString().slice(0,16)+'Z',c:UPD.at,p:R([r.mk.H,r.mk.D,r.mk.A,r.mk.over(r.mk.tot,2.5),r.mk.btts],4),s:R([r.mlh,r.mla],3),e:R(r.sot.concat(r.sh,r.ce,r.cd),2),o:z.avg.concat(u.slice(0,2)),x:(z.max||[null,null,null]).concat(u.slice(2,4)),b:z.mb||null,n:z.nb||null}}).filter(Boolean)}
 correr('2025-08-01','2026-07-01',{LEE:{a:-.28,d:.27},BUR:{a:-.28,d:.27},SUN:{a:-.28,d:.27}},eq('2025-08-01','2026-07-01'));
 correr('2026-08-01','2027-07-01',PRI26,eq('2026-08-01','2027-07-01'));
 return OUT;`;
 const doc = { getElementById: () => nada, querySelector: () => nada, querySelectorAll: () => [], createElement: () => nada, head: nada, body: nada, addEventListener() { } };
-const out = new Function('document', 'window', 'localStorage', 'matchMedia', 'LOGOS', 'LOGO_ON', 'TCOL', 'LOGOS_D', 'XGP', 'PRUEBA', 'REGISTRO', cuerpo.replace('NSIM=4000', 'NSIM=1') + pie)(doc, {}, { getItem: () => null, setItem() { } }, () => ({ matches: false, addEventListener() { } }), {}, false, {}, {}, XGP, global.PRUEBA || null, process.argv[4] === 'registro');
+const out = new Function('document', 'window', 'localStorage', 'matchMedia', 'LOGOS', 'LOGO_ON', 'TCOL', 'LOGOS_D', 'XGP', 'PRUEBA', 'REGISTRO', 'CODS', cuerpo.replace('NSIM=4000', 'NSIM=1') + pie)(doc, {}, { getItem: () => null, setItem() { } }, () => ({ matches: false, addEventListener() { } }), {}, false, {}, {}, XGP, global.PRUEBA || null, process.argv[4] === 'registro', process.argv[5] ? JSON.parse(fs.readFileSync(process.argv[5], 'utf8')) : null);
 process.stdout.write(JSON.stringify(out));

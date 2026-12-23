@@ -69,16 +69,21 @@ def mejores(W):
             out[f][mn] = [ns, len(A), round(sum(a[1] for a in A) / len(A), 3), round(sum(a[2] for a in A) / len(A), 3)] if A else None
     return out
 
-def registro(app, viejo):
+def registro(app, viejo, pm=None):
     """Añade al registro los pronósticos de los partidos que aún no empiezan. Lo ya guardado no se toca."""
     import datetime
-    N = json.loads(subprocess.run(['node', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mercados.js'), app, os.devnull, 'registro'], capture_output=True, check=True, timeout=200).stdout)
+    if pm:
+        with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False) as tc: json.dump({k: list(x['q']) for k, x in pm['m'].items()}, tc)
+    N = json.loads(subprocess.run(['node', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mercados.js'), app, os.devnull, 'registro'] + ([tc.name] if pm else []), capture_output=True, check=True, timeout=200).stdout)
     ahora = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'); R = {}
-    for r in viejo: R.setdefault((r['h'], r['a'], r['c']), r)
+    for r in viejo: R.setdefault((r['h'], r['a'], r['c'], r.get('tp')), r)
     for r in N:
-        k = (r['h'], r['a'], r['c'])
+        mod = r.pop('m', {}); k = (r['h'], r['a'], r['c'], None)
+        x = pm and pm['m'].get(r['h'] + r['a'])
+        if x and r['t'] > ahora and (r['h'], r['a'], pm['at'], 'pm') not in R:
+            R[(r['h'], r['a'], pm['at'], 'pm')] = {'tp': 'pm', 'h': r['h'], 'a': r['a'], 'j': r['j'], 't': r['t'], 'c': pm['at'], 'q': {c: [mod[c]] + v for c, v in x['q'].items() if c in mod}, 'g': ahora}
         if r['t'] > ahora and k not in R: r['g'] = ahora; R[k] = r
-    return sorted(R.values(), key=lambda r: (r['t'], r['h'], r['c']))
+    return sorted(R.values(), key=lambda r: (r['t'], r['h'], r['c'], r.get('tp') or ''))
 
 def datos(app, cache):
     xg = []
