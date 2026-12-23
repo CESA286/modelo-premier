@@ -11,3 +11,4 @@ App web del modelo de probabilidades de la Premier League (Dixon-Coles + mercado
 - `diseno/boleto.js` y `diseno/junta.js`: «Mi boleto» (probabilidad y momio justo de un parlay; las selecciones del mismo partido usan la relación medida con `tools/correlaciones.py`) e «Histórico, Por mercado».
 - `tools/mercados.py` y `tools/mercados.js`: repiten el modelo semana a semana para medir cada mercado. `hacer_sitio.py` lo ejecuta en cada actualización (unos 30 s, sin créditos); si falla, deja el historial anterior.
 - `registro.json` y `diseno/registro.js`: «Registro real», el pronóstico y las cuotas guardados antes de cada partido. `hacer_sitio.py` añade filas en cada actualización y nunca cambia las anteriores; también van dentro de `index.html`, así que basta con subir ese archivo.
+- `diseno/mejor.js`: «Lo mejor» de la jornada. La regla se prueba en cada actualización (`mejores` en `tools/mercados.py`).

@@ -41,6 +41,34 @@ def dinero(W):
         out[k] = {'n': n, 'ok': sum(x > 0 for x in L), 'u': round(sum(L), 2), 'r': round(100 * m, 1), 'e': round(196 * se, 1), 'bm': round(sum(a) / len(a), 4), 'bk': round(sum(b) / len(b), 4)}
     return out
 
+def mejores(W):
+    """Prueba de «Lo mejor»: cada semana, las 10 selecciones con más distancia sobre lo normal que cumplen el mínimo (misma regla que diseno/mejor.js).
+    Por filtro: '' todos, r quién gana, d doble oportunidad, g goles, c córners, t tiros, s tiros a puerta."""
+    import datetime
+    S = {}; B = {}
+    for w in W:
+        d = {n: (p, y) for n, p, y in w['f']}; e = {n: (p, y) for n, p, y in w['e']}
+        L = [('r', 'r', n) + e[n] for n in ('1', '2')] + [('d', 'r', n, 1 - e[c][0], 1 - e[c][1]) for n, c in (('1X', '2'), ('X2', '1'))]
+        for n, (p, y) in d.items(): L += [(n[0], n[:2], n + '+', p, y), (n[0], n[:2], n + '-', 1 - p, 1 - y)]
+        for x in L: B.setdefault(x[2], []).append(x[4])
+        S.setdefault((datetime.date.fromisoformat(w['d']) - datetime.date(2020, 1, 3)).days // 7, []).append(L)
+    B = {n: sum(v) / len(v) for n, v in B.items()}; out = {}
+    for f in ('', 'r', 'd', 'g', 'c', 't', 's'):
+        out[f] = {}
+        for mn in (60, 70, 80):
+            A = []; ns = 0
+            for ws in S.values():
+                if len(ws) < 6: continue
+                c = []; ns += 1
+                for L in ws:
+                    m = {}
+                    for g, k, n, p, y in L:
+                        if (not f or f == g) and p >= mn / 100 and p > B[n] and (k not in m or p - B[n] > m[k][0]): m[k] = (p - B[n], p, y)
+                    c += sorted(m.values(), reverse=True)[:2]
+                A += sorted(c, reverse=True)[:10]
+            out[f][mn] = [ns, len(A), round(sum(a[1] for a in A) / len(A), 3), round(sum(a[2] for a in A) / len(A), 3)] if A else None
+    return out
+
 def registro(app, viejo):
     """Añade al registro los pronósticos de los partidos que aún no empiezan. Lo ya guardado no se toca."""
     import datetime
@@ -74,4 +102,4 @@ def datos(app, cache):
         for i in range(4):
             c = sum(t[i][0] for t in T); tr.append([c] + [round(sum(t[i][0] * t[i][j] for t in T) / c, 3) if c else 0 for j in (1, 2)])
         out[k] = {'n': nom, 's': round(100 * (1 - A / B), 1), 't': tr, 'l': LS}
-    return {'m': dinero(W), 'n': len(W), 'd': W[0]['d'], 'a': W[-1]['d'], 'f': out}
+    return {'m': dinero(W), 'b': mejores(W), 'n': len(W), 'd': W[0]['d'], 'a': W[-1]['d'], 'f': out}

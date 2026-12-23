@@ -31,7 +31,7 @@ function juicio(r,dr){var q=[r.mk.H,r.mk.D,r.mk.A],e=expRes(r),p=e.p,o=q.slice()
 /* porcentajes en un solo tono: más intenso = más probable (rojo y verde quedan para ganar y perder) */
 heat=function(v){return isFinite(v)?'background:color-mix(in srgb,var(--acc) '+Math.round(4+46*v)+'%,transparent);color:var(--ink)':''};
 /* ================= JORNADA ================= */
-var vj=$('v-jornada'),viejo=[].slice.call(vj.children),nj=el('div'),ord='h';vj.insertBefore(nj,vj.firstChild);
+var vj=$('v-jornada'),viejo=[].slice.call(vj.children),nj=el('div'),ord='h',modoJ='p',mejorJ=null;vj.insertBefore(nj,vj.firstChild);
 var det=el('details','mastbl','<summary>Ver la jornada en tabla completa</summary>'),det2=el('details','mastbl','<summary>Ver los resultados en tabla completa</summary>');
 viejo[0]&&det.appendChild(viejo[0]);viejo[1]&&det2.appendChild(viejo[1]);
 var nr=el('div');vj.appendChild(det);vj.appendChild(nr);vj.appendChild(det2);
@@ -43,6 +43,9 @@ function jornada(){
  var ds=L.filter(function(x){return isFinite(x.w.t)}),dm=function(x){return x.w.dia.replace(/^\S+ /,'')},sub=ds.length?(dm(ds[0])===dm(ds[ds.length-1])?dm(ds[0]):(dm(ds[0]).split(' de ')[1]===dm(ds[ds.length-1]).split(' de ')[1]?dm(ds[0]).split(' de ')[0]:dm(ds[0]))+' al '+dm(ds[ds.length-1])):'';
  var ya=L.filter(function(x){return x.ya}),viv=L.filter(function(x){return !x.ya}),top=viv.slice().sort(function(a,b){return b.e.p-a.e.p})[0];
  var h='<div class="jh"><h1 class="tt1">Jornada '+j+'<small>'+sub+'</small></h1><button class="ic" data-j="-1" aria-label="Jornada anterior"'+(ix<1?' disabled':'')+'>'+FLI+'</button><button class="ic" data-j="1" aria-label="Jornada siguiente"'+(ix>=js.length-1?' disabled':'')+'>'+FL+'</button></div>';
+ if(mejorJ&&viv.length)h+='<div class="seg mjmo" role="group" aria-label="Vista"><button data-md="p" aria-pressed="'+(modoJ==='p')+'"'+(modoJ==='p'?' class="on"':'')+'>Partidos</button><button data-md="m" aria-pressed="'+(modoJ==='m')+'"'+(modoJ==='m'?' class="on"':'')+'>Lo mejor</button></div>';
+ [det,nr,det2].forEach(function(x){x.classList.toggle('mjoc',modoJ==='m'&&viv.length>0)});
+ if(mejorJ&&modoJ==='m'&&viv.length){nj.innerHTML=h+'<div id="mejB"></div>';mejorJ($('mejB'),viv);resultados();return}
  if(ya.length)h+='<p class="avi">'+(ya.length===L.length?'Esta jornada ya se jugó':ya.length+(ya.length>1?' partidos ya se jugaron':' partido ya se jugó'))+'. El modelo todavía no tiene '+(ya.length>1?'los resultados':'el resultado')+': falta actualizarlo.</p>';
  if(top){var jt=juicio(top.r,DSx[top.f.h+top.f.a]),fv=top.e.side==='a'?top.f.h:top.f.a;
   h+='<button class="est" data-h="'+top.f.h+'" data-a="'+top.f.a+'"><div class="e1"><div class="mt0">El más claro de la jornada, '+top.w.dia.toLowerCase().replace(/ de .*/,'')+' a las '+top.w.h+'</div><div><div class="ti">'+(top.e.side==='d'?jt.t:'Gana '+top.e.who)+'</div><div class="su">'+(top.e.side==='h'?'en casa contra ':'en la cancha de ')+NAMES[fv]+'</div></div><div>'+crest(top.e.side==='a'?top.f.a:top.f.h,58)+'</div></div>'+franja(top.r.mk,top.p)+'</button>'}
@@ -57,7 +60,7 @@ function resultados(){var ls=$('lastSel'),t=TRACK.filter(function(x){return ls&&
   h+='<div class="res"><span class="l h"><span class="n">'+corto(m[0])+'</span>'+crest(m[0],20)+'</span><span class="mr">'+m[2]+'-'+m[3]+'</span><span class="l">'+crest(m[1],20)+'<span class="n">'+corto(m[1])+'</span></span>'+(ok?'<svg class="ok" viewBox="0 0 24 24" role="img" aria-label="Acertó"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>':'<svg class="no" viewBox="0 0 24 24" role="img" aria-label="Falló"><path d="M7 7l10 10M17 7 7 17"/></svg>')+'</div>'});
  nr.innerHTML='<div class="resh"><div><h2>Cómo le fue</h2><p>Acertó '+am+' de '+t.m.length+(nc?'; las casas, '+ac+' de '+nc:'')+'.</p></div></div><div class="lst">'+h+'</div>';
  var s=el('select');s.setAttribute('aria-label','Jornada jugada');TRACK.slice().reverse().forEach(function(x){s.add(new Option('Jornada '+x.j,x.j))});s.value=t.j;s.onchange=function(){ls.value=s.value;renderJornada()};nr.querySelector('.resh').appendChild(s)}
-nj.addEventListener('click',function(e){var b=e.target.closest('[data-h]');if(b)return abrir(b.dataset.h,b.dataset.a);b=e.target.closest('[data-j]');if(b){$('jSel').selectedIndex+=+b.dataset.j;renderJornada();return}b=e.target.closest('[data-o]');if(b){ord=b.dataset.o;jornada()}});
+nj.addEventListener('click',function(e){var md=e.target.closest('[data-md]');if(md){modoJ=md.dataset.md;jornada();return}var b=e.target.closest('[data-h]');if(b)return abrir(b.dataset.h,b.dataset.a);b=e.target.closest('[data-j]');if(b){$('jSel').selectedIndex+=+b.dataset.j;renderJornada();return}b=e.target.closest('[data-o]');if(b){ord=b.dataset.o;jornada()}});
 var rj0=renderJornada;renderJornada=function(){rj0();jornada()};$('jSel').addEventListener('change',jornada);
 /* ================= SECCIONES PLEGABLES Y PESTAÑAS ================= */
 function plegar(c,abierta){var h=c.querySelector('h2');if(!h)return;var cont=el('div','fb'),b=el('button');[].slice.call(c.childNodes).forEach(function(n){cont.appendChild(n)});h.style.margin='';var s=el('span');while(h.firstChild)s.appendChild(h.firstChild);b.appendChild(s);b.insertAdjacentHTML('beforeend',AB);h.appendChild(b);c.appendChild(h);c.appendChild(cont);c.classList.add('dob');
