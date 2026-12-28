@@ -1,0 +1,14 @@
+/* ================= VEREDICTOS: más o menos de 2.5 y ambos anotan ================= */
+/* veredictos guardados antes del partido, frente a las casas (goles) y Polymarket (ambos anotan) */
+function vReg(J,RP){return [['o','Más o menos de 2.5','Casas'],['b','Ambos anotan','Polymarket']].map(function(f){var e={n:0,ok:0,b:0,cn:0,cok:0,cb:0};
+ J.forEach(function(x){var r=x.u,y=f[0]==='o'?x.m[3]+x.m[4]>2:x.m[3]>0&&x.m[4]>0,p=f[0]==='o'?r.p[3]:r.p[4],c=null;e.n++;e.ok+=(p>=.5)===y?1:0;e.b+=Math.pow(p-y,2);
+  if(f[0]==='o'){if(r.o[3]>1&&r.o[4]>1)c=(1/r.o[3])/(1/r.o[3]+1/r.o[4])}else{var q=RP.filter(function(z){return z.h===r.h&&z.a===r.a&&z.q.gBS}).pop();if(q)c=(q.q.gBS[1]+q.q.gBS[2])/2}
+  if(c!=null){e.cn++;e.cok+=(c>=.5)===y?1:0;e.cb+=Math.pow(c-y,2)}});
+ var l=function(t,k,n,b){return '<tr><td class="l">'+t+'</td><td>'+(n?k+' de '+n:'–')+'</td><td><b>'+(n?(b/n).toFixed(3):'–')+'</b></td></tr>'};
+ return '<table class="din"><tr><th class="l">'+f[1]+'</th><th>Acertó</th><th>Error</th></tr>'+l('Modelo',e.ok,e.n,e.b)+l(f[2],e.cok,e.cn,e.cb)+'</table>'}).join('')+'<p class="tiny muted hmn">En estos dos, decir siempre 50% da un error de 0.250. Solo por debajo de eso el pronóstico aporta algo.</p>'}
+function vTxt(r,m){return [['o',r.p[3]],['b',r.p[4]]].map(function(q){var v=vGol(q[1],q[0]),y=m&&(q[0]==='o'?m[3]+m[4]>2:m[3]>0&&m[4]>0);return (q[0]==='o'?v.t:v.s?'Ambos anotan':'No anotan los dos')+', '+Math.round(100*v.q)+'%'+(m?(v.s===y?'. Acertó':'. Falló'):'')}).join('. ')}
+/* Histórico, Aciertos: los mismos veredictos en las jornadas ya jugadas, rehechos con lo que se sabía antes */
+(function(){var V=HM&&HM.v;if(!V){glC.remove();return}
+ var P=function(a,b){return b?Math.round(100*a/b)+'%':'–'},T=[0,0,0],f=TRACK.map(function(t){var r=vJor(t);T=T.map(function(v,i){return v+r[i]});return '<tr><td class="l">Jornada '+t.j+'</td><td>'+r[0]+' de '+r[2]+'</td><td>'+r[1]+' de '+r[2]+'</td></tr>'}).reverse(),
+  l=function(t,v){return '<tr><td class="l">'+t+'</td><td><b>'+P(v[1],v[0])+'</b></td><td>'+P(v[2],v[0])+'</td><td>'+P(v[4],v[3])+'<small>'+v[3]+' veces</small></td></tr>'};
+ glC.querySelector('.fb>div').innerHTML='<p class="frase">Cada cuánto acierta el lado que elige el modelo, en '+V.o[0]+' partidos desde agosto de 2025.</p><table class="din"><tr><th class="l">Mercado</th><th>Modelo</th><th>Lo más común</th><th>Con 60% o más</th></tr>'+l('Más o menos de 2.5',V.o)+l('Ambos anotan',V.b)+'</table><p class="tiny muted hmn">«Lo más común» es elegir siempre el lado que más sale en la liga. El modelo lo supera por muy poco, así que en estos mercados distingue poco un partido de otro. Fíate más cuando dé 60% o más.</p><h3>Esta temporada</h3><table class="din"><tr><th class="l">Jornada</th><th>Más o menos de 2.5</th><th>Ambos anotan</th></tr><tr class="sip"><td class="l">Total</td><td>'+P(T[0],T[2])+'</td><td>'+P(T[1],T[2])+'</td></tr>'+f.join('')+'</table>'})();

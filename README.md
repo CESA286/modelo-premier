@@ -13,3 +13,4 @@ App web del modelo de probabilidades de la Premier League (Dixon-Coles + mercado
 - `registro.json` y `diseno/registro.js`: «Registro real», el pronóstico y las cuotas guardados antes de cada partido. `hacer_sitio.py` añade filas en cada actualización y nunca cambia las anteriores; también van dentro de `index.html`, así que basta con subir ese archivo.
 - `diseno/mejor.js`: «Lo mejor» de la jornada. La regla se prueba en cada actualización (`mejores` en `tools/mercados.py`).
 - `tools/polymarket.py` y `diseno/poly.js`: precios públicos de Polymarket (sin clave ni costo) como referencia: gráfica de cada partido, líneas de goles y córners, y su parte en el Registro real. No entran en el modelo. Se leen una vez por actualización; el botón «Ver precio de ahora» los consulta desde el navegador.
+- `diseno/veredictos.js`: veredicto de más o menos de 2.5 y ambos anotan, su registro y sus aciertos por jornada (`veredictos` en `tools/mercados.py`).

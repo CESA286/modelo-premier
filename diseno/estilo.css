@@ -277,3 +277,8 @@ tr.value td{background:none}
 .pmw{position:relative;margin:4px 0 14px;touch-action:pan-y}.pmg{display:block;max-width:100%;outline-offset:4px}.pmg path{fill:none;stroke-width:2.500;stroke-linejoin:round;stroke-linecap:round}.pmg .pg{stroke:var(--line);stroke-width:1}.pmg text{fill:var(--ink2);font:500 13px "Sofia Sans",sans-serif}.pmg .pn{font-size:14px}.pmg .pv{fill:var(--ink);font:750 20px var(--num)}.pmg circle{stroke:var(--panel);stroke-width:2}.pmg .pc line{stroke:var(--ink3);stroke-width:1}
 .pmt{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 11px;font-size:14px;min-width:150px;display:grid;gap:3px}.pmt[hidden]{display:none}.pmt small{opacity:.8;font-size:13px}.pmt span{display:flex;align-items:center;gap:7px}.pmt b{margin-left:auto;padding-left:10px}.pmt i{width:9px;height:9px;border-radius:50%;box-shadow:0 0 0 1px var(--bg)}
 [data-pmv]{margin-top:12px}.card[hidden]{display:none!important}
+/* ---- veredictos de goles y ambos anotan ---- */
+.gs{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.15fr;gap:4px 12px;margin-top:9px;font-size:14.5px;color:var(--ink2);line-height:1.25}.gs b{color:var(--ink);font:750 18px/1 var(--num);white-space:nowrap}
+.vds{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 16px 0}.vds div{background:var(--panel2);border-radius:12px;padding:11px 14px 12px}.vds dt{font-size:14.5px;color:var(--ink2)}.vds dd{margin:2px 0 1px;font-size:21px;font-weight:700;line-height:1.2}.vds .vq{font-size:15px;font-weight:400;color:var(--ink2)}.vds .vq b{color:var(--ink)}
+@media(min-width:700px){.vds{margin-left:22px;margin-right:22px}.dts{grid-template-columns:1fr 1fr!important}}
+.din+.din{margin-top:14px}

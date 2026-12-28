@@ -41,6 +41,16 @@ def dinero(W):
         out[k] = {'n': n, 'ok': sum(x > 0 for x in L), 'u': round(sum(L), 2), 'r': round(100 * m, 1), 'e': round(196 * se, 1), 'bm': round(sum(a) / len(a), 4), 'bk': round(sum(b) / len(b), 4)}
     return out
 
+def veredictos(W):
+    """Más o menos de 2.5 y ambos anotan: acierto del lado que elegía el modelo, el de decir siempre lo más común y el de los pronósticos de 60% o más. Y los de esta temporada, partido a partido."""
+    out = {}
+    for k, n in (('o', 'g2.5'), ('b', 'b')):
+        L = [e[1:] for w in W for e in w['e'] if e[0] == n]; ok = lambda Q: sum((p >= .5) == (y == 1) for p, y in Q); F = [x for x in L if max(x[0], 1 - x[0]) >= .6]; s = sum(y for _, y in L)
+        out[k] = [len(L), ok(L), max(s, len(L) - s), len(F), ok(F)]
+    ini = W[-1]['d'][:4] if W[-1]['d'][5:7] >= '07' else str(int(W[-1]['d'][:4]) - 1)
+    out['p'] = {w['h'] + w['a']: [round(e[1], 3) for n in ('g2.5', 'b') for e in w['e'] if e[0] == n] for w in W if w['d'] >= ini + '-07'}
+    return out
+
 def mejores(W):
     """Prueba de «Lo mejor»: cada semana, las 10 selecciones con más distancia sobre lo normal que cumplen el mínimo (misma regla que diseno/mejor.js).
     Por filtro: '' todos, r quién gana, d doble oportunidad, g goles, c córners, t tiros, s tiros a puerta."""
@@ -107,4 +117,4 @@ def datos(app, cache):
         for i in range(4):
             c = sum(t[i][0] for t in T); tr.append([c] + [round(sum(t[i][0] * t[i][j] for t in T) / c, 3) if c else 0 for j in (1, 2)])
         out[k] = {'n': nom, 's': round(100 * (1 - A / B), 1), 't': tr, 'l': LS}
-    return {'m': dinero(W), 'b': mejores(W), 'n': len(W), 'd': W[0]['d'], 'a': W[-1]['d'], 'f': out}
+    return {'v': veredictos(W), 'm': dinero(W), 'b': mejores(W), 'n': len(W), 'd': W[0]['d'], 'a': W[-1]['d'], 'f': out}
