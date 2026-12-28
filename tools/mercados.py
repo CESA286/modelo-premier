@@ -91,12 +91,24 @@ def registro(app, viejo, pm=None):
     N = json.loads(subprocess.run(['node', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mercados.js'), app, os.devnull, 'registro'] + ([tc.name] if pm else []), capture_output=True, check=True, timeout=200).stdout)
     ahora = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'); R = {}
     for r in viejo: R.setdefault((r['h'], r['a'], r['c'], r.get('tp')), r)
+    JOR = {}
     for r in N:
-        mod = r.pop('m', {}); k = (r['h'], r['a'], r['c'], None)
+        mod = r.pop('m', {}); lin = r.pop('l', {}); JOR.setdefault(r['j'], []).append((r, lin)); k = (r['h'], r['a'], r['c'], None)
         x = pm and pm['m'].get(r['h'] + r['a'])
         if x and r['t'] > ahora and (r['h'], r['a'], pm['at'], 'pm') not in R:
             R[(r['h'], r['a'], pm['at'], 'pm')] = {'tp': 'pm', 'h': r['h'], 'a': r['a'], 'j': r['j'], 't': r['t'], 'c': pm['at'], 'q': {c: [mod[c]] + v for c, v in x['q'].items() if c in mod}, 'g': ahora}
         if r['t'] > ahora and k not in R: r['g'] = ahora; R[k] = r
+    for j, L in JOR.items():  # las 10 de «Lo mejor» con 70% o más, si la jornada no ha empezado
+        k = ('J%d' % j, '', L[0][0]['c'], 'lm')
+        if k in R or len(L) < 5 or min(r['t'] for r, _ in L) <= ahora or any(x.get('j') == j and x['t'] <= ahora for x in R.values()): continue
+        c = []
+        for r, lin in L:
+            m = {}
+            for n, (p, b) in lin.items():
+                g = 'r' if n[1:] in ('1', '2', '1X', 'X2') else n[:2]
+                if p >= .7 and p > b and (g not in m or p - b > m[g][0]): m[g] = (p - b, p, r['h'], r['a'], n)
+            c += sorted(m.values(), reverse=True)[:2]
+        R[k] = {'tp': 'lm', 'h': k[0], 'a': '', 'j': j, 't': min(r['t'] for r, _ in L), 'c': k[2], 'L': [[x[2], x[3], x[4], x[1]] for x in sorted(c, reverse=True)[:10]], 'g': ahora}
     return sorted(R.values(), key=lambda r: (r['t'], r['h'], r['c'], r.get('tp') or ''))
 
 def datos(app, cache):

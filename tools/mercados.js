@@ -36,7 +36,11 @@ if(REGISTRO){rebuild();${JUNTA}var MS={ene:0,feb:1,mar:2,abr:3,may:4,jun:5,jul:6
  return FIX.filter(function(f){return !ya[f.h+f.a]&&ODDS[f.h+f.a]&&ODDS[f.h+f.a].avg}).map(function(f){var z=ODDS[f.h+f.a],q=/^\\S+ (\\d+) (\\w{3})(?: · (\\d+):(\\d+))?/.exec(f.d);if(!q||!q[3])return null;var mo=MS[q[2]],t=Date.UTC(+START.slice(0,4)+(mo<6?1:0),mo,+q[1],+q[3]+6,+q[4]),g=function(t,k){return INJ[t]?INJ[t][k]:0};
   var r=predict(f.h,f.a,{mkt:mktFor(f.h,f.a),hAtk:g(f.h,'atk'),hDef:g(f.h,'def'),aAtk:g(f.a,'atk'),aDef:g(f.a,'def')}),R=function(a,d){return a.map(function(v){return +v.toFixed(d)})},u=z.ou||[null,null,null,null];
   var cs=(CODS||{})[f.h+f.a],pc={};if(cs){var XM={g:r.M,c:PLModel.cornerModel(r.ce[0],r.ce[1],CBASE).M};cs.forEach(function(c){pc[c]=+junta(XM,[{f:c[0],c:c.slice(1)}]).toFixed(4)})}
-  return{m:pc,h:f.h,a:f.a,j:f.j,t:new Date(t).toISOString().slice(0,16)+'Z',c:UPD.at,p:R([r.mk.H,r.mk.D,r.mk.A,r.mk.over(r.mk.tot,2.5),r.mk.btts],4),s:R([r.mlh,r.mla],3),e:R(r.sot.concat(r.sh,r.ce,r.cd),2),o:z.avg.concat(u.slice(0,2)),x:(z.max||[null,null,null]).concat(u.slice(2,4)),b:z.mb||null,n:z.nb||null}}).filter(Boolean)}
+  /* líneas de «Lo mejor» (mismas que diseno/mejor.js): [probabilidad, lo normal en la liga] */
+  var XL={g:r.M,c:PLModel.cornerModel(r.ce[0],r.ce[1],CBASE).M,s:PLModel.countModel(r.sot[0],r.sot[1],SBASE.sot,PLModel.SK.sot).M,t:PLModel.countModel(r.sh[0],r.sh[1],SBASE.sh,PLModel.SK.sh).M},lm={},LG=MATCHES.filter(function(m){return m[0]>='2025-08-01'}),
+   pon=function(k,c){var fu=jCod(c),n=0,s=0;LG.forEach(function(m){var z=STATS0[skey(m)],v=k==='g'?[m[3],m[4]]:!z?null:k==='t'?[z[0],z[1]]:k==='s'?[z[2],z[3]]:[z[4],z[5]];if(v&&v[0]!=null){n++;s+=fu(v[0],v[1])}});lm[k+c]=[+junta(XL,[{f:k,c:c}]).toFixed(4),+(s/n).toFixed(4)]};
+  ['1','2','1X','X2'].forEach(function(c){pon('g',c)});[['t',5.5,19.5],['s',1.5,6.5],['c',1.5,7.5],['g',.5,2.5]].forEach(function(q){for(var v=q[1];v<=q[2];v++)['Ho','Hu','Ao','Au'].forEach(function(c){pon(q[0],c+v)})});
+  return{l:lm,m:pc,h:f.h,a:f.a,j:f.j,t:new Date(t).toISOString().slice(0,16)+'Z',c:UPD.at,p:R([r.mk.H,r.mk.D,r.mk.A,r.mk.over(r.mk.tot,2.5),r.mk.btts],4),s:R([r.mlh,r.mla],3),e:R(r.sot.concat(r.sh,r.ce,r.cd),2),o:z.avg.concat(u.slice(0,2)),x:(z.max||[null,null,null]).concat(u.slice(2,4)),b:z.mb||null,n:z.nb||null}}).filter(Boolean)}
 correr('2025-08-01','2026-07-01',{LEE:{a:-.28,d:.27},BUR:{a:-.28,d:.27},SUN:{a:-.28,d:.27}},eq('2025-08-01','2026-07-01'));
 correr('2026-08-01','2027-07-01',PRI26,eq('2026-08-01','2027-07-01'));
 return OUT;`;
