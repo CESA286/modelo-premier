@@ -45,10 +45,14 @@ def veredictos(W):
     """Más o menos de 2.5 y ambos anotan: acierto del lado que elegía el modelo, el de decir siempre lo más común y el de los pronósticos de 60% o más. Y los de esta temporada, partido a partido."""
     out = {}
     for k, n in (('o', 'g2.5'), ('b', 'b')):
-        L = [e[1:] for w in W for e in w['e'] if e[0] == n]; ok = lambda Q: sum((p >= .5) == (y == 1) for p, y in Q); F = [x for x in L if max(x[0], 1 - x[0]) >= .6]; s = sum(y for _, y in L)
+        L = [e[1:] for w in W for e in w['e'] if e[0] == n]; ok = lambda Q: sum((p >= .5) == (y == 1) for p, y in Q); F = [x for x in L if max(x[0], 1 - x[0]) >= .595]; s = sum(y for _, y in L)
         out[k] = [len(L), ok(L), max(s, len(L) - s), len(F), ok(F)]
+    # línea más segura: más de 1.5 con 80% o más, o menos de 3.5 con 70% o más: [veces, aciertos, partidos, lo normal]
+    for k, n, m in (('a', 'g1.5', .795), ('c', 'g3.5', .695)):
+        L = [e[1:] if k == 'a' else [1 - e[1], 1 - e[2]] for w in W for e in w['e'] if e[0] == n]; F = [x for x in L if x[0] >= m]
+        out[k] = [len(F), sum(x[1] for x in F), len(L), sum(x[1] for x in L)]
     ini = W[-1]['d'][:4] if W[-1]['d'][5:7] >= '07' else str(int(W[-1]['d'][:4]) - 1)
-    out['p'] = {w['h'] + w['a']: [round(e[1], 3) for n in ('g2.5', 'b') for e in w['e'] if e[0] == n] for w in W if w['d'] >= ini + '-07'}
+    out['p'] = {w['h'] + w['a']: [round(e[1], 3) for n in ('g2.5', 'b', 'g1.5', 'g3.5') for e in w['e'] if e[0] == n] for w in W if w['d'] >= ini + '-07'}
     return out
 
 def mejores(W):

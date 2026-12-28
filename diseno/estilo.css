@@ -282,3 +282,7 @@ tr.value td{background:none}
 .vds{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 16px 0}.vds div{background:var(--panel2);border-radius:12px;padding:11px 14px 12px}.vds dt{font-size:14.5px;color:var(--ink2)}.vds dd{margin:2px 0 1px;font-size:21px;font-weight:700;line-height:1.2}.vds .vq{font-size:15px;font-weight:400;color:var(--ink2)}.vds .vq b{color:var(--ink)}
 @media(min-width:700px){.vds{margin-left:22px;margin-right:22px}.dts{grid-template-columns:1fr 1fr!important}}
 .din+.din{margin-top:14px}
+/* ---- solo veredictos con 60% o más ---- */
+.gs{grid-template-columns:auto auto;justify-content:space-between;align-items:center}.gs span{padding:3px 0}.gs .vok,.vley i{background:var(--bar)}.gs .vok{color:var(--ink);font-weight:650;border-radius:8px;padding:4px 9px}
+.vley{display:flex;align-items:center;gap:8px;margin:0 2px 14px;font-size:14px;color:var(--ink2);line-height:1.25}.vley i{width:20px;height:14px;border-radius:4px;flex:none}
+.vds .vok{background:var(--bar)}.vds .vsg{grid-column:1/-1}@media(min-width:900px){.vds:has(.vsg){grid-template-columns:1fr 1fr 1fr}.vds .vsg{grid-column:auto}}
