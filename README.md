@@ -16,3 +16,5 @@ App web del modelo de probabilidades de la Premier League (Dixon-Coles + mercado
 - `diseno/veredictos.js`: veredicto de más o menos de 2.5 y ambos anotan, su registro y sus aciertos por jornada (`veredictos` en `tools/mercados.py`).
 - `tools/resumen.py`: califica una jornada terminada con lo guardado en el registro (lo usa la tarea programada del resumen). El registro guarda también las 10 de «Lo mejor».
 - Probado y descartado (28 dic 2026, 1,270 partidos de 2023 a 2026): descanso de 3 días o menos (tiros, a puerta, córners y goles) y adaptar el nivel de goles a la temporada. Ninguno mejoró fuera de muestra.
+- Tiros por equipo (28 dic 2026): el modelo corrige lo que cada equipo tira y lo que le tiran frente a lo esperado en sus últimos partidos (`SHC` y `SHD` en `rebuild`, peso 0.9^k, encogido con 10). En 1,270 partidos de 2023 a 2026 mejoró las líneas de tiros en las 4 temporadas (Brier por equipo 0.1446 → 0.1428; total 0.2185 → 0.2155). No toca los demás mercados.
+- «¿Le ganamos al cierre?» en Registro real: cuota guardada contra la justa del cierre (football-data, sin margen).
