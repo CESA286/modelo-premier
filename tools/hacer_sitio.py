@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Convierte el HTML de la app (artifact de Claude) en la página del sitio de GitHub Pages.
 
-Uso: python3 tools/hacer_sitio.py app.html index.html
+Uso: python3 tools/hacer_sitio.py app.html index.html            (Premier)
+     python3 tools/hacer_sitio.py app.html laliga/index.html laliga  (LaLiga: página, registro y escudos en su carpeta)
 - Quita el envoltorio del servidor de artifacts si lo trae.
 - Añade lo necesario para instalarla como app (manifest, íconos, pantalla completa en iPhone).
 - Escudos: toma de ESPN (la misma fuente de alineaciones del modelo) la URL del escudo de cada equipo y los
@@ -13,6 +14,11 @@ import json, os, subprocess, sys
 
 src, dst = sys.argv[1], sys.argv[2]
 here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ligas
+LG = ligas.cfg(sys.argv[3] if len(sys.argv) > 3 else 'premier')
+casa = os.path.join(here, LG['sub'])   # carpeta de la liga: su página, registro y escudos
+raiz = '../' if LG['sub'] else ''
 h = open(src, encoding='utf-8').read()
 i = h.find('<!DOCTYPE html>')
 if i < 0:
@@ -22,12 +28,12 @@ if h.rstrip().endswith('</body></html>') and h.count('</body>') > 1:
     h = h[:h.rindex('\n</body></html>')]
 
 # ---------- URL de escudos (ESPN) ----------
-E2C = {'MAN': 'MUN', 'MNC': 'MCI'}
-cache = os.path.join(here, 'escudos.json')
+E2C = LG['e2c']
+cache = os.path.join(casa, 'escudos.json')
 logos, dark, tcol = {}, {}, {}
 try:
     out = subprocess.run(['curl', '-sS', '--compressed', '-m', '30', '--fail', '-A', 'Mozilla/5.0',
-                          'https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams'],
+                          'https://site.api.espn.com/apis/site/v2/sports/soccer/' + LG['espn'] + '/teams'],
                          capture_output=True, check=True).stdout
     for t in json.loads(out)['sports'][0]['leagues'][0]['teams']:
         t = t['team']; href = ((t.get('logos') or [{}])[0]).get('href')
@@ -44,7 +50,7 @@ except Exception as ex:
 # logo de la liga (versión para fondo oscuro, como la cabecera)
 try:
     out = subprocess.run(['curl', '-sS', '--compressed', '-m', '30', '--fail', '-A', 'Mozilla/5.0',
-                          'https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard'],
+                          'https://site.api.espn.com/apis/site/v2/sports/soccer/' + LG['espn'] + '/scoreboard'],
                          capture_output=True, check=True).stdout
     for x in json.loads(out)['leagues'][0].get('logos', []):
         if 'dark' in (x.get('rel') or []) and x.get('href', '').startswith('https://'):
@@ -76,7 +82,7 @@ HEAD = '''<link rel="manifest" href="manifest.webmanifest">
 #escBtn{margin-left:auto;align-self:center;font:600 12px/1 inherit;padding:8px 12px;border-radius:999px;border:1px solid var(--line,#2a323d);background:var(--panel2,#1c232d);color:var(--ink2,#9da7b3);cursor:pointer;min-height:32px}
 #escBtn[aria-pressed=true]{color:var(--ink,#e6edf3);border-color:var(--acc,#4c8dff)}</style>
 <script>var LOGOS=__LOGOS__,LOGOS_D=__DARK__,TCOL=__TCOL__,LOGO_ON=(function(){try{return localStorage.getItem('escudos')!=='0'}catch(e){return true}})();</script>
-'''.replace('__LOGOS__', json.dumps(logos, separators=(',', ':'))).replace('__DARK__', json.dumps(dark, separators=(',', ':'))).replace('__TCOL__', json.dumps(tcol, separators=(',', ':')))
+'''.replace('content="Premier"', 'content="' + LG['app'] + '"').replace('__LOGOS__', json.dumps(logos, separators=(',', ':'))).replace('__DARK__', json.dumps(dark, separators=(',', ':'))).replace('__TCOL__', json.dumps(tcol, separators=(',', ':')))
 OLD_VP = '<meta name="viewport" content="width=device-width, initial-scale=1">'
 if OLD_VP in h:
     h = h.replace(OLD_VP, '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">', 1)
@@ -117,7 +123,7 @@ if MARK in h and 'id="escBtn"' not in h:
 # logo de la liga en la cabecera (enlazado desde la fuente; se apaga con el mismo botón)
 MK = '<div class="mark">'
 if MK in h and 'id="ligaLogo"' not in h:
-    h = h.replace(MK, MK + '<script>if(LOGO_ON&&LOGOS._LIGA)document.write(\'<img id="ligaLogo" src="\'+LOGOS._LIGA+\'" alt="Premier League" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove(&quot;lg&quot;);this.remove()">\');'
+    h = h.replace(MK, MK + '<script>if(LOGO_ON&&LOGOS._LIGA)document.write(\'<img id="ligaLogo" src="\'+LOGOS._LIGA+\'" alt="' + LG['nl'] + '" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove(&quot;lg&quot;);this.remove()">\');'
                   'if(LOGO_ON&&LOGOS._LIGA)document.currentScript.parentNode.classList.add("lg")</script>', 1)
 
 # ---------- diseño «La franja» (carpeta diseno/): cabecera y navegación propias, hoja de estilo y vistas nuevas ----------
@@ -129,15 +135,14 @@ try:
     fin = 'window.__PL={P:'
     if fin not in h:
         raise ValueError('no encuentro el final del código de la app')
-    n = h[:a] + leer('cabecera.html') + h[b:]
+    n = h[:a] + leer('cabecera.html').replace('Modelo Premier', 'Modelo ' + LG['app']).replace("'Premier League'", "'" + LG['nl'] + "'") + h[b:]
     v = hashlib.md5((leer('estilo.css') + leer('app.js') + leer('equipos.js') + leer('junta.js') + leer('boleto.js') + leer('mejor.js') + leer('poly.js') + leer('veredictos.js') + leer('registro.js')).encode()).hexdigest()[:8]
     k = n.rindex(fin)
     # datos de la sección Equipos; si no se pueden generar, se conservan los que ya tenía el sitio
     eq = None
     try:
-        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import equipos
-        eq = json.dumps(equipos.datos(os.path.join(os.path.dirname(os.path.abspath(src)), 'cache')), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+        eq = json.dumps(equipos.datos(os.path.join(os.path.dirname(os.path.abspath(src)), 'cache'), LG, os.path.abspath(src)), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     except Exception as ex:
         print('Aviso: no se pudieron generar los datos de Equipos; se dejan los anteriores:', ex)
         if os.path.exists(dst):
@@ -148,7 +153,7 @@ try:
     hm = None
     try:
         import mercados
-        hm = json.dumps(mercados.datos(os.path.abspath(src), os.path.join(os.path.dirname(os.path.abspath(src)), 'cache')), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+        hm = json.dumps(mercados.datos(os.path.abspath(src), os.path.join(os.path.dirname(os.path.abspath(src)), 'cache'), LG), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     except Exception as ex:
         print('Aviso: no se pudo calcular el historial por mercado; se deja el anterior:', ex)
         if os.path.exists(dst):
@@ -157,7 +162,7 @@ try:
             hm = m.group(1) if m else None
     # registro real: pronóstico y cuota guardados antes de cada partido (en la página y en registro.json; se unen los dos)
     reg = []
-    rj = os.path.join(here, 'registro.json')
+    rj = os.path.join(casa, 'registro.json')
     if os.path.exists(rj):
         reg += json.load(open(rj, encoding='utf-8'))
     if os.path.exists(dst):
@@ -175,21 +180,21 @@ try:
         upd = json.loads(re.search(r'var UPD=(\{.*?\});', open(src, encoding='utf-8').read()).group(1))['at']
         if not pm or pm['upd'] != upd:
             import polymarket
-            pm = polymarket.datos(upd)
+            pm = polymarket.datos(upd, LG)
             print('Polymarket:', len(pm['m']), 'partidos')
     except Exception as ex:
         print('Aviso: no se pudieron leer los precios de Polymarket; quedan los anteriores:', ex)
     try:
         import mercados
-        reg = mercados.registro(os.path.abspath(src), reg, pm)
+        reg = mercados.registro(os.path.abspath(src), reg, pm, LG)
         with open(rj, 'w', encoding='utf-8') as f:
             f.write('[\n' + ',\n'.join(json.dumps(r, ensure_ascii=False, separators=(',', ':')) for r in reg) + '\n]\n')
         print('Registro:', len(reg), 'pronósticos guardados')
     except Exception as ex:
         print('Aviso: no se pudieron guardar los pronósticos nuevos; se conserva el registro anterior:', ex)
-    n = n[:k] + '\nvar PM=' + json.dumps(pm, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';\nvar REG=' + json.dumps(reg, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';\nvar EQ=' + (eq or 'null') + ';\nvar HM=' + (hm or 'null') + ';\n' + leer('app.js').replace('/*EQUIPOS*/', leer('equipos.js')).replace('/*BOLETO*/', leer('junta.js') + leer('boleto.js') + leer('mejor.js') + leer('poly.js') + leer('veredictos.js') + leer('registro.js')) + n[k:]
+    n = n[:k] + '\nvar LIGA=' + json.dumps(ligas.js(LG), ensure_ascii=False, separators=(',', ':')) + ';\nvar PM=' + json.dumps(pm, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';\nvar REG=' + json.dumps(reg, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';\nvar EQ=' + (eq or 'null') + ';\nvar HM=' + (hm or 'null') + ';\n' + leer('app.js').replace('/*EQUIPOS*/', leer('equipos.js')).replace('/*BOLETO*/', leer('junta.js') + leer('boleto.js') + leer('mejor.js') + leer('poly.js') + leer('veredictos.js') + leer('registro.js')) + n[k:]
     n = n.replace('>VALOR<', '>Paga más<')
-    n = n.replace('</head>', '<link rel="preload" href="fuentes/sofia-sans.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="diseno/estilo.css?v=' + v + '">\n</head>', 1)
+    n = n.replace('</head>', '<link rel="preload" href="' + raiz + 'fuentes/sofia-sans.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="' + raiz + 'diseno/estilo.css?v=' + v + '">\n</head>', 1)
     n = n.replace('<html lang="es">', '<html lang="es" class="boot">', 1).replace('content="#0d1117"', 'content="#1f2124"', 1)
     h = n
 except Exception as ex:

@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Resumen de una jornada terminada: compara registro.json (lo guardado antes de cada partido) con los resultados de ESPN.
 Uso: python3 tools/resumen.py [--horas 24]   → el resumen de la jornada cuyo último partido terminó en esas horas, o NADA
+     python3 tools/resumen.py --liga laliga  → otra liga (por defecto, premier)
      python3 tools/resumen.py --jornada 18   → el de esa jornada. No gasta créditos ni cambia ningún archivo."""
 import argparse, datetime as D, json, os, re, subprocess, sys, time
 AQ = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQ)
-from polymarket import eq
+import ligas
+from polymarket import eq as eq0
+LG = ligas.cfg('premier'); eq = lambda s: eq0(s, LG['nom'])
 B = 'https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/'
-NB = dict(ARS='Arsenal', AVL='Aston Villa', BOU='Bournemouth', BRE='Brentford', BHA='Brighton', CHE='Chelsea', COV='Coventry', CRY='Crystal Palace', EVE='Everton', FUL='Fulham',
-          HUL='Hull City', IPS='Ipswich', LEE='Leeds', LIV='Liverpool', MCI='Man City', MUN='Man United', NEW='Newcastle', NFO='Nottm Forest', SUN='Sunderland', TOT='Tottenham')
+NB = {}
 def pide(u):
     for _ in range(3):
         try: return json.loads(subprocess.run(['curl', '-sS', '--compressed', '-m', '30', B + u], capture_output=True).stdout)
@@ -30,9 +32,10 @@ def dice(h, a, n):
     if m: return '%s, %s de %s %s' % (NB[h if m[1] == 'H' else a], 'más' if m[2] == 'o' else 'menos', m[3], un)
     return {'1': 'Gana ' + NB[h], '2': 'Gana ' + NB[a], '1X': NB[h] + ' gana o empata', 'X2': NB[a] + ' gana o empata'}[c]
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--horas', type=float, default=24); ap.add_argument('--jornada', type=int); o = ap.parse_args()
-    R = json.load(open(os.path.join(AQ, '..', 'registro.json'), encoding='utf-8'))
-    m = re.search(r'\nvar REG=(\[.*?\]);\n', open(os.path.join(AQ, '..', 'index.html'), encoding='utf-8').read()); v = {(r['h'], r['a'], r['c'], r.get('tp')) for r in R}
+    ap = argparse.ArgumentParser(); ap.add_argument('--horas', type=float, default=24); ap.add_argument('--jornada', type=int); ap.add_argument('--liga', default='premier'); o = ap.parse_args()
+    global LG, B; LG = ligas.cfg(o.liga); B = B.replace('eng.1', LG['espn']); NB.update(LG['nb']); DIR = os.path.join(AQ, '..', LG['sub'])
+    R = json.load(open(os.path.join(DIR, 'registro.json'), encoding='utf-8'))
+    m = re.search(r'\nvar REG=(\[.*?\]);\n', open(os.path.join(DIR, 'index.html'), encoding='utf-8').read()); v = {(r['h'], r['a'], r['c'], r.get('tp')) for r in R}
     R += [r for r in (json.loads(m.group(1)) if m else []) if (r['h'], r['a'], r['c'], r.get('tp')) not in v]; ya = D.datetime.now(D.timezone.utc); T = lambda s: D.datetime.fromisoformat(s.replace('Z', '+00:00'))
     P = {}
     for r in sorted((r for r in R if not r.get('tp')), key=lambda r: r['c']): P.setdefault((r['h'], r['a']), []).append(r)

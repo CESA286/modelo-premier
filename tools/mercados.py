@@ -1,6 +1,9 @@
 """Historial por mercado: ejecuta tools/mercados.js (el modelo repetido semana a semana, solo con partidos anteriores) y lo resume."""
 import csv, json, math, os, subprocess, tempfile
-import equipos
+import equipos, ligas
+
+def entorno(L):
+    return {**os.environ, 'LIGA_JS': json.dumps(ligas.js(L))}
 
 FAM = [('tg', 'Tiros por equipo', ['th', 'ta']), ('res', 'Quién gana', ['1', '2']), ('so', 'Tiros a puerta por equipo', ['sh', 'sa']),
        ('eg', 'Goles por equipo', ['gh', 'ga']), ('ce', 'Córners por equipo', ['ch', 'ca']), ('tt', 'Total de tiros', ['t']),
@@ -83,12 +86,13 @@ def mejores(W):
             out[f][mn] = [ns, len(A), round(sum(a[1] for a in A) / len(A), 3), round(sum(a[2] for a in A) / len(A), 3)] if A else None
     return out
 
-def registro(app, viejo, pm=None):
+def registro(app, viejo, pm=None, L=None):
     """Añade al registro los pronósticos de los partidos que aún no empiezan. Lo ya guardado no se toca."""
     import datetime
+    L = L or ligas.cfg('premier'); LG = L
     if pm:
         with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False) as tc: json.dump({k: list(x['q']) for k, x in pm['m'].items()}, tc)
-    N = json.loads(subprocess.run(['node', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mercados.js'), app, os.devnull, 'registro'] + ([tc.name] if pm else []), capture_output=True, check=True, timeout=200).stdout)
+    N = json.loads(subprocess.run(['node', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mercados.js'), app, os.devnull, 'registro'] + ([tc.name] if pm else []), capture_output=True, check=True, timeout=200, env=entorno(LG)).stdout)
     ahora = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'); R = {}
     for r in viejo: R.setdefault((r['h'], r['a'], r['c'], r.get('tp')), r)
     JOR = {}
@@ -111,14 +115,15 @@ def registro(app, viejo, pm=None):
         R[k] = {'tp': 'lm', 'h': k[0], 'a': '', 'j': j, 't': min(r['t'] for r, _ in L), 'c': k[2], 'L': [[x[2], x[3], x[4], x[1]] for x in sorted(c, reverse=True)[:10]], 'g': ahora}
     return sorted(R.values(), key=lambda r: (r['t'], r['h'], r['c'], r.get('tp') or ''))
 
-def datos(app, cache):
+def datos(app, cache, L=None):
+    L = L or ligas.cfg('premier'); FD = L['fd']
     xg = []
-    for r in csv.DictReader(open(os.path.join(cache, 'E0_2627.csv'), encoding='utf-8-sig')):
+    for r in csv.DictReader(open(os.path.join(cache, L['csv']), encoding='utf-8-sig')):
         if not r.get('FTHG'): continue
         d, m, y = r['Date'].split('/')
-        xg.append(['%s-%s-%s' % (y if len(y) == 4 else '20' + y, m, d), equipos.FD[r['HomeTeam']], equipos.FD[r['AwayTeam']], int(r['FTHG']), int(r['FTAG']), equipos.num(r.get('HxG')), equipos.num(r.get('AxG'))])
+        xg.append(['%s-%s-%s' % (y if len(y) == 4 else '20' + y, m, d), FD[r['HomeTeam']], FD[r['AwayTeam']], int(r['FTHG']), int(r['FTAG']), equipos.num(r.get('HxG')), equipos.num(r.get('AxG'))])
     with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False) as t: json.dump(xg, t)
-    W = json.loads(subprocess.run(['node', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mercados.js'), app, t.name], capture_output=True, check=True, timeout=400).stdout)
+    W = json.loads(subprocess.run(['node', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mercados.js'), app, t.name], capture_output=True, check=True, timeout=400, env=entorno(L)).stdout)
     os.unlink(t.name)
     if len(W) < 200: raise ValueError('muy pocos partidos evaluados')
     lin = {}

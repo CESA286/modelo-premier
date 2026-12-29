@@ -3,17 +3,16 @@ Son una referencia: no entran en el modelo. Se guardan solo líneas con compra y
 import datetime, json, re, subprocess, time
 G = 'https://gamma-api.polymarket.com/events'
 H = 'https://data-api.polymarket.com/v2/prices-history'
-NOM = [('arsenal', 'ARS'), ('aston villa', 'AVL'), ('bournemouth', 'BOU'), ('brentford', 'BRE'), ('brighton', 'BHA'), ('chelsea', 'CHE'), ('coventry', 'COV'),
-       ('crystal palace', 'CRY'), ('everton', 'EVE'), ('fulham', 'FUL'), ('hull', 'HUL'), ('ipswich', 'IPS'), ('leeds', 'LEE'), ('liverpool', 'LIV'),
-       ('manchester city', 'MCI'), ('manchester united', 'MUN'), ('newcastle', 'NEW'), ('nottingham', 'NFO'), ('sunderland', 'SUN'), ('tottenham', 'TOT')]
+import ligas
+NOM = ligas.LIGAS['premier']['nom']
 
 def pide(u):
     r = subprocess.run(['curl', '-sS', '--compressed', '-m', '30', u], capture_output=True)
     return json.loads(r.stdout or b'null')
 
-def eq(s):
+def eq(s, nom=NOM):
     s = s.lower()
-    for a, b in NOM:
+    for a, b in nom:
         if a in s: return b
 
 def precio(m):
@@ -22,29 +21,30 @@ def precio(m):
     b, a = float(b), float(a)
     return [round(b, 3), round(a, 3)] if 0 < b < a < 1 and a - b <= .0601 else None
 
-def datos(upd):
+def datos(upd, L=None):
+    L = L or ligas.cfg('premier'); tag, pre = L['pm']; eq_ = lambda s: eq(s, L['nom'])
     E = []
     for off in range(0, 1000, 50):
-        x = pide('%s?tag_slug=epl&closed=false&limit=50&offset=%d' % (G, off))
+        x = pide('%s?tag_slug=%s&closed=false&limit=50&offset=%d' % (G, tag, off))
         if not isinstance(x, list) or not x: break
         E += x; time.sleep(.2)
     hoy = datetime.datetime.now(datetime.timezone.utc); M = {}
     for e in E:
-        q = re.match(r'epl-\w+-\w+-(\d{4}-\d\d-\d\d)(.*)$', e['slug']); t = e['title'].split(' - ')[0].split(' vs')
+        q = re.match(pre + r'-\w+-\w+-(\d{4}-\d\d-\d\d)(.*)$', e['slug']); t = e['title'].split(' - ')[0].split(' vs')
         if not q or len(t) != 2 or not 0 <= (datetime.date.fromisoformat(q.group(1)) - hoy.date()).days <= 16: continue
-        h, a = eq(t[0]), eq(t[1])
+        h, a = eq_(t[0]), eq_(t[1])
         if not h or not a: continue
         x = M.setdefault(h + a, {'d': q.group(1), 'q': {}})
         for m in e['markets']:
             k = m.get('sportsMarketType'); p = precio(m); tx = m['question'].split(': ', 1)[-1]; l = re.search(r'O/U ([\d.]+)', tx); l = l.group(1) if l else None
             if k == 'moneyline':
-                s = 'X' if 'draw' in (m.get('groupItemTitle') or m['question']).lower() else '1' if eq(m.get('groupItemTitle') or '') == h else '2' if eq(m.get('groupItemTitle') or '') == a else None
+                s = 'X' if 'draw' in (m.get('groupItemTitle') or m['question']).lower() else '1' if eq_(m.get('groupItemTitle') or '') == h else '2' if eq_(m.get('groupItemTitle') or '') == a else None
                 if s:
                     if p: x['q']['g' + s] = p
                     x.setdefault('tk', {})[s] = json.loads(m['clobTokenIds'])[0]; x['v'] = x.get('v', 0) + round(float(m.get('volume') or 0)); x['s'] = e['slug']
                 continue
             if not p or not l and k != 'both_teams_to_score': continue
-            lado = {h: 'H', a: 'A'}.get(eq(tx.split(' O/U')[0]))
+            lado = {h: 'H', a: 'A'}.get(eq_(tx.split(' O/U')[0]))
             c = {'totals': 'gTo' + (l or ''), 'both_teams_to_score': 'gBS', 'total_corners': 'cTo' + (l or ''),
                  'soccer_team_totals': lado and 'g' + lado + 'o' + (l or ''), 'soccer_team_total_corners': lado and 'c' + lado + 'o' + (l or '')}.get(k)
             if c: x['q'][c] = p

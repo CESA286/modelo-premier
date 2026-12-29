@@ -18,3 +18,11 @@ App web del modelo de probabilidades de la Premier League (Dixon-Coles + mercado
 - Probado y descartado (28 dic 2026, 1,270 partidos de 2023 a 2026): descanso de 3 días o menos (tiros, a puerta, córners y goles) y adaptar el nivel de goles a la temporada. Ninguno mejoró fuera de muestra.
 - Tiros por equipo (28 dic 2026): el modelo corrige lo que cada equipo tira y lo que le tiran frente a lo esperado en sus últimos partidos (`SHC` y `SHD` en `rebuild`, peso 0.9^k, encogido con 10). En 1,270 partidos de 2023 a 2026 mejoró las líneas de tiros en las 4 temporadas (Brier por equipo 0.1446 → 0.1428; total 0.2185 → 0.2155). No toca los demás mercados.
 - «¿Le ganamos al cierre?» en Registro real: cuota guardada contra la justa del cierre (football-data, sin margen).
+
+## Varias ligas
+
+- La Premier está en la raíz (`/`) y LaLiga en `laliga/` (`/laliga/`). Comparten diseño (`diseno/`) y herramientas (`tools/`): un cambio de diseño vale para las dos, pero hay que volver a generar cada página.
+- `tools/ligas.py`: lo que cambia por liga (equipos, colores, competiciones, fuentes, relación entre mercados). La calibración del modelo va dentro del HTML de cada app.
+- LaLiga: `python3 tools/hacer_sitio.py laliga.html laliga/index.html laliga`. Página, registro y escudos quedan en `laliga/`. Resumen de una jornada: `tools/resumen.py --liga laliga`.
+- LaLiga no tiene Fantasy abierto: los jugadores salen de ESPN, sin xG, entradas, recuperaciones ni bajas. Tampoco hay árbitros.
+- Calibración cruzada (29 dic 2026, 1,272 partidos de LaLiga y 1,270 de Premier desde 2023): usar en LaLiga la calibración de la Premier empeora un poco quién gana (log-loss 0.9520 → 0.9535) y tiros a puerta. La corrección nueva de tiros (`SHD`) no quedó demostrada en LaLiga y no se aplicó.

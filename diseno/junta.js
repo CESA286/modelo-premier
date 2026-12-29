@@ -1,7 +1,7 @@
 /* Probabilidad conjunta de varias selecciones del MISMO partido.
    Dentro de una familia (goles, tiros a puerta, tiros, córners, tarjetas) es exacta con la matriz del modelo; entre familias usa la relación
    medida en 2025-27 con tools/correlaciones.py (orden: goles, tiros a puerta, tiros, córners, tarjetas; local y visitante). */
-var JR=[[1,0,0.51,0.07,0,0.09,-0.13,0,0,0.07],[0,1,0,0.56,0,0.2,0.11,0,0.1,0],[0.51,0,1,0,0.54,0,0.2,-0.08,0,0],[0.07,0.56,0,1,0,0.55,0,0.15,0,0],[0,0,0.54,0,1,0,0.46,-0.18,0,0],[0.09,0.2,0,0.55,0,1,-0.13,0.35,0,-0.08],[-0.13,0.11,0.2,0,0.46,-0.13,1,0,0,0],[0,0,-0.08,0.15,-0.18,0.35,0,1,0,-0.09],[0,0.1,0,0,0,0,0,0,1,0.2],[0.07,0,0,0,0,-0.08,0,-0.09,0.2,1]];
+var JR=LIGA.jr||[[1,0,0.51,0.07,0,0.09,-0.13,0,0,0.07],[0,1,0,0.56,0,0.2,0.11,0,0.1,0],[0.51,0,1,0,0.54,0,0.2,-0.08,0,0],[0.07,0.56,0,1,0,0.55,0,0.15,0,0],[0,0,0.54,0,1,0,0.46,-0.18,0,0],[0.09,0.2,0,0.55,0,1,-0.13,0.35,0,-0.08],[-0.13,0.11,0.2,0,0.46,-0.13,1,0,0,0],[0,0,-0.08,0.15,-0.18,0.35,0,1,0,-0.09],[0,0.1,0,0,0,0,0,0,1,0.2],[0.07,0,0,0,0,-0.08,0,-0.09,0.2,1]];
 var JO={g:0,s:1,t:2,c:3,k:4},JZ=null;
 function jCod(c){var m=/^([THA])([ou])([\d.]+)$/.exec(c),l;if(m){l=+m[3];var v=m[1]==='T'?function(i,j){return i+j}:m[1]==='H'?function(i){return i}:function(i,j){return j};return m[2]==='o'?function(i,j){return v(i,j)>l?1:0}:function(i,j){return v(i,j)<l?1:0}}
  m=/^D([ha])([+-][\d.]+)$/.exec(c);if(m){l=+m[2];var s=m[1]==='h'?1:-1;return function(i,j){return s*(i-j)+l>0?1:0}}

@@ -7,8 +7,9 @@ if (a < 0 || b < 0) throw new Error('no encuentro el código del modelo');
 const cuerpo = src.slice(0, a) + src.slice(a + '(function(){'.length, b);
 const nada = new Proxy(function () { return nada }, { get: (t, k) => k === Symbol.toPrimitive ? () => '' : k === 'length' ? 0 : k === 'options' ? [] : nada, set: () => true, apply: () => nada });
 const JUNTA = fs.readFileSync(require('path').join(__dirname, '../diseno/junta.js'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+const LIGA = JSON.parse(process.env.LIGA_JS || '{}'); if (!LIGA.pri25) throw new Error('falta LIGA_JS (lo pone tools/mercados.py)');
 const pie = `
-;simulate=function(){return {}};
+var LIGA=${JSON.stringify(LIGA)};;simulate=function(){return {}};
 var TODO=MATCHES.slice().sort(function(x,y){return x[0]<y[0]?-1:x[0]>y[0]?1:0}),PRI26=PRI,OUT=[];
 function correr(desde,hasta,pri,equipos){
  START=desde;PRI=pri;CUR=equipos;var W={};TODO.filter(function(m){return m[0]>=desde&&m[0]<hasta}).forEach(function(m){var k=Math.floor((Date.parse(m[0])-Date.parse('2020-01-03'))/6048e5);(W[k]=W[k]||[]).push(m)});
@@ -41,7 +42,7 @@ if(REGISTRO){rebuild();${JUNTA}var MS={ene:0,feb:1,mar:2,abr:3,may:4,jun:5,jul:6
    pon=function(k,c){var fu=jCod(c),n=0,s=0;LG.forEach(function(m){var z=STATS0[skey(m)],v=k==='g'?[m[3],m[4]]:!z?null:k==='t'?[z[0],z[1]]:k==='s'?[z[2],z[3]]:[z[4],z[5]];if(v&&v[0]!=null){n++;s+=fu(v[0],v[1])}});lm[k+c]=[+junta(XL,[{f:k,c:c}]).toFixed(4),+(s/n).toFixed(4)]};
   ['1','2','1X','X2'].forEach(function(c){pon('g',c)});[['t',5.5,19.5],['s',1.5,6.5],['c',1.5,7.5],['g',.5,2.5]].forEach(function(q){for(var v=q[1];v<=q[2];v++)['Ho','Hu','Ao','Au'].forEach(function(c){pon(q[0],c+v)})});
   return{l:lm,m:pc,h:f.h,a:f.a,j:f.j,t:new Date(t).toISOString().slice(0,16)+'Z',c:UPD.at,p:R([r.mk.H,r.mk.D,r.mk.A,r.mk.over(r.mk.tot,2.5),r.mk.btts],4),s:R([r.mlh,r.mla],3),e:R(r.sot.concat(r.sh,r.ce,r.cd),2),o:z.avg.concat(u.slice(0,2)),x:(z.max||[null,null,null]).concat(u.slice(2,4)),b:z.mb||null,n:z.nb||null}}).filter(Boolean)}
-correr('2025-08-01','2026-07-01',{LEE:{a:-.28,d:.27},BUR:{a:-.28,d:.27},SUN:{a:-.28,d:.27}},eq('2025-08-01','2026-07-01'));
+correr('2025-08-01','2026-07-01',LIGA.pri25,eq('2025-08-01','2026-07-01'));
 correr('2026-08-01','2027-07-01',PRI26,eq('2026-08-01','2027-07-01'));
 return OUT;`;
 const doc = { getElementById: () => nada, querySelector: () => nada, querySelectorAll: () => [], createElement: () => nada, head: nada, body: nada, addEventListener() { } };
