@@ -110,7 +110,7 @@ var rm0=renderMatch;renderMatch=function(){rm0();partido()};
 /* las claves no repiten lo que ya dice la cabecera del partido */
 var rk0=renderKeys;renderKeys=function(r){rk0(r);[].forEach.call($('keys').children,function(li){if(/^(Favorito del modelo|El modelo ve un|Goles esperados|Alineaciones |Sin valor claro|Valor en )/.test(li.textContent))li.remove();else li.innerHTML=li.innerHTML.replace(' — le restan',', que le restan')});var lh=lugar(r.h,'h'),la=lugar(r.a,'a'),sh=TAB[r.h].h,sa=TAB[r.a].a,li=el('li','','Contando solo partidos de local, '+NAMES[r.h]+' es <b>'+lh+'.º</b> ('+sh.Pts+' de '+3*sh.P+' puntos). Contando solo los de visitante, '+NAMES[r.a]+' es <b>'+la+'.º</b> ('+sa.Pts+' de '+3*sa.P+').');$('keys').insertBefore(li,$('keys').children[1]||null);$('keysNote').hidden=true};
 /* ================= EQUIPOS ================= */
-var ve=$('v-equipos'),tc=carta('tmKpi'),s20=el('div','sel20');s20.setAttribute('role','group');s20.setAttribute('aria-label','Elegir equipo');tc.classList.add('tcab');
+var ve=$('v-equipos'),tc=carta('tmKpi'),s20=el('div','sel20');s20.setAttribute('role','group');s20.style.setProperty('--n',CUR.length);s20.style.setProperty('--m',CUR.length/2);s20.setAttribute('aria-label','Elegir equipo');tc.classList.add('tcab');
 CUR.slice().sort(function(a,b){return NAMES[a]<NAMES[b]?-1:1}).forEach(function(t){var b=el('button','',crest(t,30));b.dataset.t=t;b.title=NAMES[t];b.setAttribute('aria-label',NAMES[t]);s20.appendChild(b)});
 s20.onclick=function(e){var b=e.target.closest('button');if(b){$('tmSel').value=b.dataset.t;renderTeam()}};$('tmSel').classList.add('oculto');
 var tq=el('div','tcol');['.sel-head','#tmMeta','#tmTags'].forEach(function(q){tq.appendChild(tc.querySelector(q))});tc.insertBefore(tq,tc.firstChild);

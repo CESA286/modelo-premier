@@ -20,7 +20,8 @@
   "TOR": "https://a.espncdn.com/i/teamlogos/soccer/500/239.png",
   "UDI": "https://a.espncdn.com/i/teamlogos/soccer/500/118.png",
   "VEN": "https://a.espncdn.com/i/teamlogos/soccer/500/17530.png",
-  "_LIGA": "https://a.espncdn.com/i/leaguelogos/soccer/500-dark/12.png"
+  "_LIGA": "https://a.espncdn.com/i/leaguelogos/soccer/500-dark/12.png",
+  "_LIGAC": "https://a.espncdn.com/i/leaguelogos/soccer/500/12.png"
  },
  "colores": {
   "ATA": [

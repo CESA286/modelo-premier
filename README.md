@@ -21,10 +21,11 @@ App web del modelo de probabilidades de la Premier League (Dixon-Coles + mercado
 
 ## Varias ligas
 
-- La Premier está en la raíz (`/`), LaLiga en `laliga/` y la Serie A en `seriea/`. Comparten diseño (`diseno/`) y herramientas (`tools/`): un cambio de diseño vale para todas, pero hay que volver a generar cada página.
+- La Premier está en la raíz (`/`), LaLiga en `laliga/`, la Serie A en `seriea/` y la Bundesliga en `bundesliga/`. Comparten diseño (`diseno/`) y herramientas (`tools/`): un cambio de diseño vale para todas, pero hay que volver a generar cada página.
 - `tools/ligas.py`: lo que cambia por liga (equipos, colores, competiciones, fuentes, relación entre mercados). La calibración del modelo va dentro del HTML de cada app.
 - LaLiga: `python3 tools/hacer_sitio.py laliga.html laliga/index.html laliga`. Página, registro y escudos quedan en `laliga/`. Resumen de una jornada: `tools/resumen.py --liga laliga`.
 - LaLiga no tiene Fantasy abierto: los jugadores salen de ESPN, sin xG, entradas, recuperaciones ni bajas. Tampoco hay árbitros.
 - Calibración cruzada (29 dic 2026, 1,272 partidos de LaLiga y 1,270 de Premier desde 2023): usar en LaLiga la calibración de la Premier empeora un poco quién gana (log-loss 0.9520 → 0.9535) y tiros a puerta. La corrección nueva de tiros (`SHD`) no quedó demostrada en LaLiga y no se aplicó.
 - Serie A: `python3 tools/hacer_sitio.py seriea.html seriea/index.html seriea`. Sin Fantasy, como LaLiga. Con la calibración de la Premier empeora quién gana (0.9615 → 0.9632), goles por equipo y córners. La corrección de tiros (`SHD`) mejoró en las 4 temporadas (log-loss 0.6051 → 0.6016) y se aplicó.
 - Veredictos de 60% o más, de 2023 a 2026 (acierto y lo normal): más/menos de 2.5, Premier 66% de 463 (58%), LaLiga 68% de 536 (50%), Serie A 56% de 300 (51%); ambos anotan, Premier 64% de 306 (58%), LaLiga 63% de 243 (54%), Serie A 51% de 72 (50%). Por eso la Serie A no da veredicto en esos dos (`ver` en `tools/ligas.py`); la línea segura sí funciona en las tres.
+- Bundesliga: `python3 tools/hacer_sitio.py bundesliga.html bundesliga/index.html bundesliga`. 18 equipos, sin Fantasy. En 998 partidos de 2023 a 2026: con la calibración de la Premier empeora quién gana (0.9646 → 0.9679) y más/menos de 2.5; la corrección de tiros (`SHD`) mejoró en las 4 temporadas (0.5961 → 0.5907) y se aplicó. Veredictos: goles 73% de 548 (lo normal, 63%), ambos anotan 69% de 475 (60%), más de 1.5 86% de 737 (83%), menos de 3.5 77% de 180 (57%).

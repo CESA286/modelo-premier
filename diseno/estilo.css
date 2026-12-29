@@ -165,7 +165,7 @@ details summary::before{content:"";width:8px;height:8px;border-right:2px solid;b
  #mh .franja{height:132px}.franja .gana b{font-size:92px}.franja b{font-size:42px}
  .duo strong{font-size:26px}.ver .tt1{font-size:36px}.dts{grid-template-columns:repeat(2,1fr)}
  .ver,.mtop,.duo{padding-left:22px;padding-right:22px}.dts{margin-left:22px;margin-right:22px}.val{margin-left:22px;margin-right:22px;width:calc(100% - 44px)}
- .sel20{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));margin:0 0 14px;padding:0;overflow:visible}.sel20 button{width:auto;height:58px}
+ .sel20{display:grid;grid-template-columns:repeat(var(--m,10),minmax(0,1fr));margin:0 0 14px;padding:0;overflow:visible}.sel20 button{width:auto;height:58px}
  #tmKpi{grid-template-columns:repeat(3,1fr)}
  .card{padding:20px}.tcol{margin:0 -20px;padding:20px}#tmKpi .kpi:nth-child(-n+3){border-top:0}.card.dob>h2 button{padding:20px;margin:-20px;width:calc(100% + 40px)}
  #v-equipos .pan,#v-historico .pan{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
@@ -249,7 +249,7 @@ details summary::before{content:"";width:8px;height:8px;border-right:2px solid;b
 .jeq{display:flex;align-items:center;gap:9px;font-size:18px!important}.jeq .cw,.jeq .crest{margin:0}
 /* ---- pantalla completa: partido, escudos en una fila y lado del calendario ---- */
 .vec{margin-left:auto;display:flex;align-items:center;gap:2px}.vec small{font-size:14px;min-width:52px;text-align:center}.mtop .vec .ic{margin:0}
-@media(min-width:1000px){.sel20{grid-template-columns:repeat(20,minmax(0,1fr));gap:5px}.sel20 button{height:50px;border-radius:12px}}
+@media(min-width:1000px){.sel20{grid-template-columns:repeat(var(--n,20),minmax(0,1fr));gap:5px}.sel20 button{height:50px;border-radius:12px}}
 .mesd{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);align-content:start}.mesd .dia{margin:6px 2px -4px}
 .esp{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;margin:0;padding:0 16px 8px}.esp div{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding:9px 0}.esp dt{font-size:14px;color:var(--ink2);line-height:1.2}.esp dd{margin:0;font:750 21px/1 var(--num)}
 @media(min-width:700px){.esp{padding:0 20px 10px}}

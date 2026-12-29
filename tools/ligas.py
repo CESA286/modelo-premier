@@ -73,6 +73,26 @@ LIGAS = {
                  PAR=['#F7C600', '#1B3F94'], ROM=['#8E1F2F', '#F0BC42'], SAS=['#00A752', '#17181a'], TOR=['#8A1E03', '#F2E6DC'], UDI=['#17181a', '#FFFFFF'], VEN=['#0B6B3A', '#F28C28']),
         # 510 partidos de Serie A desde 2025-26
         jr=[[1,0,0.45,0.12,0,0.12,-0.11,0.11,0,0.12],[0,1,0,0.53,0.08,0.18,0,0,0,0],[0.45,0,1,0,0.58,0,0.24,0,0,0.08],[0.12,0.53,0,1,0,0.63,-0.15,0.29,0,0],[0,0.08,0.58,0,1,0,0.47,0,0,0],[0.12,0.18,0,0.63,0,1,-0.12,0.49,0,-0.1],[-0.11,0,0.24,-0.15,0.47,-0.12,1,0,0,0],[0.11,0,0,0.29,0,0.49,0,1,0,0],[0,0,0,0,0,0,0,0,1,0.11],[0.12,0,0.08,0,0,-0.1,0,0,0.11,1]]),
+    'bundesliga': dict(
+        n='Bundesliga', nl='Bundesliga', espn='ger.1', csv='D1_2627.csv', fantasy=False, sub='bundesliga', app='Bundesliga', logo_color=True, icono_txt='Modelo Bundesliga',
+        e2c={'DOR': 'BVB', 'FCA': 'AUG', 'HDH': 'FCH', 'MUN': 'FCB'},
+        fd={'Augsburg': 'AUG', 'Bayern Munich': 'FCB', 'Bochum': 'BOC', 'Darmstadt': 'D98', 'Dortmund': 'BVB', 'Ein Frankfurt': 'SGE', 'Elversberg': 'ELV', 'FC Koln': 'KOE', 'Freiburg': 'SCF',
+            'Hamburg': 'HSV', 'Heidenheim': 'FCH', 'Hertha': 'BSC', 'Hoffenheim': 'TSG', 'Holstein Kiel': 'KSV', 'Leverkusen': 'B04', "M'gladbach": 'BMG', 'Mainz': 'M05', 'Paderborn': 'SCP',
+            'RB Leipzig': 'RBL', 'Schalke 04': 'S04', 'St Pauli': 'STP', 'Stuttgart': 'VFB', 'Union Berlin': 'FCU', 'Werder Bremen': 'SVW', 'Wolfsburg': 'WOB'},
+        comp={'German Bundesliga': 'Bundesliga', 'Bundesliga': 'Bundesliga', 'German Cup': 'Copa de Alemania', 'German DFB Pokal': 'Copa de Alemania', 'German Supercup': 'Supercopa de Alemania', **COPAS_UEFA},
+        sig={'Copa de Alemania': 'CA', 'Supercopa de Alemania': 'SA', **SIG_UEFA}, cl={'Bundesliga': 10, 'Copa de Alemania': 2061, **CL_UEFA},
+        pm=('bundesliga', 'bun'), asc25=['HSV', 'KOE'],
+        nom=[('augsburg', 'AUG'), ('leverkusen', 'B04'), ('gladbach', 'BMG'), ('dortmund', 'BVB'), ('elversberg', 'ELV'), ('bayern', 'FCB'), ('union berlin', 'FCU'), ('hamburg', 'HSV'), ('köln', 'KOE'),
+             ('koln', 'KOE'), ('cologne', 'KOE'), ('mainz', 'M05'), ('leipzig', 'RBL'), ('schalke', 'S04'), ('freiburg', 'SCF'), ('paderborn', 'SCP'), ('frankfurt', 'SGE'), ('bremen', 'SVW'),
+             ('hoffenheim', 'TSG'), ('stuttgart', 'VFB')],
+        nb=dict(AUG='Augsburg', B04='Leverkusen', BMG='Gladbach', BVB='Dortmund', ELV='Elversberg', FCB='Bayern', FCU='Union Berlín', HSV='Hamburgo', KOE='Colonia', M05='Mainz', RBL='Leipzig',
+                S04='Schalke', SCF='Friburgo', SCP='Paderborn', SGE='Fráncfort', SVW='Bremen', TSG='Hoffenheim', VFB='Stuttgart'),
+        corto=dict(AUG='Augsburg', B04='Leverkusen', BMG='Gladbach', BVB='Dortmund', ELV='Elversberg', FCB='Bayern', M05='Mainz', RBL='Leipzig', S04='Schalke', SGE='Fráncfort', SVW='Bremen'),
+        kit=dict(AUG=['#BA3733', '#46714D'], B04=['#E32221', '#17181a'], BMG=['#0B8F4D', '#FFFFFF'], BVB=['#FDE100', '#17181a'], ELV=['#17181a', '#FFFFFF'], FCB=['#DC052D', '#FFFFFF'], FCU=['#D4011D', '#F2C500'],
+                 HSV=['#0A3F86', '#FFFFFF'], KOE=['#ED1C24', '#FFFFFF'], M05=['#C3141E', '#FFFFFF'], RBL=['#DD0741', '#0C2043'], S04=['#0B57B0', '#FFFFFF'], SCF=['#C8102E', '#17181a'], SCP=['#0B5CB0', '#17181a'],
+                 SGE=['#17181a', '#E1000F'], SVW=['#1D9053', '#FFFFFF'], TSG=['#1C63B7', '#FFFFFF'], VFB=['#FFFFFF', '#E32219']),
+        # 405 partidos de Bundesliga desde 2025-26
+        jr=[[1,0,0.53,0,0.18,0,-0.1,0,0,0.1],[0,1,0,0.63,0,0.27,0,0,0,0],[0.53,0,1,0,0.62,0,0.14,-0.1,0,0],[0,0.63,0,1,0,0.61,0,0.2,0.07,-0.1],[0.18,0,0.62,0,1,0,0.41,-0.1,0,0],[0,0.27,0,0.61,0,1,-0.09,0.45,0.08,-0.11],[-0.1,0,0.14,0,0.41,-0.09,1,0.09,0,-0.07],[0,0,-0.1,0.2,-0.1,0.45,0.09,1,0.1,0],[0,0,0,0.07,0,0.08,0,0.1,1,0.14],[0.1,0,0,-0.1,0,-0.11,-0.07,0,0.14,1]]),
 }
 
 

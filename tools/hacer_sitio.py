@@ -55,6 +55,8 @@ try:
     for x in json.loads(out)['leagues'][0].get('logos', []):
         if 'dark' in (x.get('rel') or []) and x.get('href', '').startswith('https://'):
             logos['_LIGA'] = x['href']
+        elif LG.get('logo_color') and str(x.get('href')).startswith('https://'):
+            logos['_LIGAC'] = x['href']   # versión a color para fondo claro
 except Exception as ex:
     print('Aviso: no se pudo leer el logo de la liga de ESPN:', ex)
 old = json.load(open(cache)) if os.path.exists(cache) else {}

@@ -5,7 +5,7 @@ datos(cache, liga, app) usa los archivos que ya descargó la actualización del 
 partidos que el modelo, y solo pide a ESPN los calendarios, las plantillas y los partidos que falten en cache/. No usa The Odds API.
 En las ligas sin Fantasy (LaLiga) los jugadores salen solo de ESPN: sin xG, entradas ni recuperaciones.
 """
-import csv, glob, io, json, os, re, subprocess, unicodedata
+import csv, glob, io, json, os, re, subprocess, time, unicodedata
 from concurrent.futures import ThreadPoolExecutor
 
 B = 'https://site.api.espn.com/apis/site/v2/sports/soccer/'
@@ -14,8 +14,9 @@ TS = ['possessionPct', 'totalShots', 'shotsOnTarget', 'blockedShots', 'wonCorner
       'accurateLongBalls', 'totalLongBalls', 'effectiveTackles', 'totalTackles', 'interceptions', 'totalClearance', 'saves', 'foulsCommitted', 'yellowCards', 'redCards']
 
 def get(u):
-    for _ in range(2):
+    for i in range(4):
         try:
+            if i: time.sleep(1.5 * i)
             return json.loads(subprocess.run(['curl', '-sS', '--compressed', '-m', '40', '--fail', '-A', 'Mozilla/5.0', u], capture_output=True, check=True).stdout)
         except Exception:
             pass
@@ -159,10 +160,20 @@ def datos(cache, L=None, app=None):
     eq = {}
     for t in ((get(B + L['espn'] + '/teams').get('sports') or [{}])[0].get('leagues') or [{}])[0].get('teams', []):
         t = t['team']; eq[E2C.get(t['abbreviation'], t['abbreviation'])] = t['id']
-    if len(eq) < 20:
-        raise RuntimeError('ESPN no devolvió los 20 equipos')
-    with ThreadPoolExecutor(6) as ex:
-        A = dict(zip(eq, ex.map(lambda i: (get(B + f'all/teams/{i}/schedule'), get(B + f'all/teams/{i}/schedule?fixture=true'), get(B + L['espn'] + f'/teams/{i}/roster')), eq.values())))
+    if len(eq) < len(L['nb']):
+        raise RuntimeError('ESPN no devolvió todos los equipos')
+    tem = '20' + L['csv'].split('_')[1][:2]   # sin la temporada, ESPN salta a la siguiente cuando el equipo tiene amistosos en enero
+    pide3 = lambda i: (get(B + f'all/teams/{i}/schedule?season={tem}'), get(B + f'all/teams/{i}/schedule?fixture=true'), get(B + L['espn'] + f'/teams/{i}/roster'))
+    with ThreadPoolExecutor(4) as ex:
+        A = dict(zip(eq, ex.map(pide3, eq.values())))
+    # a veces ESPN responde sin la mitad del calendario: se vuelve a pedir ese equipo
+    de_liga = lambda x: len({e['id'] for q in x[:2] for e in q.get('events') or [] if LIGAS.get((e.get('league') or {}).get('name') or '') == L['n']})
+    for t in eq:
+        for _ in range(4):
+            if de_liga(A[t]) >= 2 * (len(eq) - 1) - 1: break
+            time.sleep(2); B2 = pide3(eq[t]); A[t] = tuple(n if len(n.get('events') or []) >= len(v.get('events') or []) and n else v for n, v in zip(B2, A[t]))
+        else:
+            print('Aviso: calendario incompleto de', t, de_liga(A[t]))
     cal, bio, sin = {}, {}, []
     for t, (a, b, ro) in A.items():
         LC, vis = [], set()
