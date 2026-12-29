@@ -51,17 +51,41 @@ LIGAS = {
                  VAL=['#FFFFFF', '#F18E00'], VIL=['#FFE667', '#005187']),
         # relación entre goles, tiros a puerta, tiros, córners y tarjetas en un mismo partido (tools/correlaciones.py, 525 partidos de LaLiga 2025-26)
         jr=[[1,0.07,0.42,0.11,0.07,0.17,-0.1,0.08,-0.12,0],[0.07,1,0,0.51,0,0.13,0,-0.12,0.09,0],[0.42,0,1,0,0.58,0,0.26,0,-0.07,0],[0.11,0.51,0,1,0,0.62,0,0.26,0,0],[0.07,0,0.58,0,1,0,0.49,-0.12,0,0.13],[0.17,0.13,0,0.62,0,1,-0.12,0.41,0,-0.1],[-0.1,0,0.26,0,0.49,-0.12,1,0.11,0,0.1],[0.08,-0.12,0,0.26,-0.12,0.41,0.11,1,0,0],[-0.12,0.09,-0.07,0,0,0,0,0,1,0.19],[0,0,0,0,0.13,-0.1,0.1,0,0.19,1]]),
+    'seriea': dict(
+        n='Serie A', nl='Serie A', espn='ita.1', csv='I1_2627.csv', fantasy=False, sub='seriea', app='Serie A', logo_color=True, icono_txt='Modelo Serie A',
+        e2c={'COMO': 'COM', 'ROMA': 'ROM'},
+        fd={'Atalanta': 'ATA', 'Bologna': 'BOL', 'Cagliari': 'CAG', 'Como': 'COM', 'Cremonese': 'CRE', 'Empoli': 'EMP', 'Fiorentina': 'FIO', 'Frosinone': 'FRO', 'Genoa': 'GEN', 'Inter': 'INT',
+            'Juventus': 'JUV', 'Lazio': 'LAZ', 'Lecce': 'LEC', 'Milan': 'MIL', 'Monza': 'MON', 'Napoli': 'NAP', 'Parma': 'PAR', 'Pisa': 'PIS', 'Roma': 'ROM', 'Salernitana': 'SAL',
+            'Sampdoria': 'SAM', 'Sassuolo': 'SAS', 'Spezia': 'SPE', 'Torino': 'TOR', 'Udinese': 'UDI', 'Venezia': 'VEN', 'Verona': 'VER'},
+        comp={'Italian Serie A': 'Serie A', 'Serie A': 'Serie A', 'Coppa Italia': 'Copa Italia', 'Italian Coppa Italia': 'Copa Italia', 'Italian Supercoppa': 'Supercopa de Italia', **COPAS_UEFA},
+        sig={'Copa Italia': 'CI', 'Supercopa de Italia': 'SI', **SIG_UEFA}, cl={'Serie A': 12, 'Copa Italia': 2192, **CL_UEFA},
+        pm=('sea', 'sea'), asc25=['SAS', 'PIS', 'CRE'],
+        # sin veredicto: de 2023 a 2026, con 60% o más prometía 63% y acertó 56% en goles (300 casos) y 51% en ambos anotan (72)
+        ver={'o': 2, 'b': 2},
+        nom=[('atalanta', 'ATA'), ('bologna', 'BOL'), ('cagliari', 'CAG'), ('como', 'COM'), ('fiorentina', 'FIO'), ('frosinone', 'FRO'), ('genoa', 'GEN'), ('internazionale', 'INT'), ('juventus', 'JUV'),
+             ('lazio', 'LAZ'), ('lecce', 'LEC'), ('ac milan', 'MIL'), ('monza', 'MON'), ('napoli', 'NAP'), ('parma', 'PAR'), ('roma', 'ROM'), ('sassuolo', 'SAS'), ('torino', 'TOR'), ('udinese', 'UDI'),
+             ('venezia', 'VEN'), ('inter ', 'INT'), ('milan', 'MIL')],
+        nb=dict(ATA='Atalanta', BOL='Bolonia', CAG='Cagliari', COM='Como', FIO='Fiorentina', FRO='Frosinone', GEN='Génova', INT='Inter', JUV='Juventus', LAZ='Lazio', LEC='Lecce', MIL='Milan', MON='Monza',
+                NAP='Nápoles', PAR='Parma', ROM='Roma', SAS='Sassuolo', TOR='Torino', UDI='Udinese', VEN='Venecia'),
+        corto=dict(MIL='Milan', VER='Verona'),
+        kit=dict(ATA=['#1E71B8', '#111111'], BOL=['#A21C26', '#1A2F48'], CAG=['#B0142B', '#0B2A5B'], COM=['#2B5FD9', '#FFFFFF'], FIO=['#5B35A8', '#FFFFFF'], FRO=['#FFD200', '#0047AB'], GEN=['#B01030', '#1B2A4A'],
+                 INT=['#0B62B5', '#111111'], JUV=['#17181a', '#FFFFFF'], LAZ=['#87D0F2', '#0B2A5B'], LEC=['#FFE100', '#D71920'], MIL=['#D8121A', '#17181a'], MON=['#E2001A', '#FFFFFF'], NAP=['#1A9BD7', '#FFFFFF'],
+                 PAR=['#F7C600', '#1B3F94'], ROM=['#8E1F2F', '#F0BC42'], SAS=['#00A752', '#17181a'], TOR=['#8A1E03', '#F2E6DC'], UDI=['#17181a', '#FFFFFF'], VEN=['#0B6B3A', '#F28C28']),
+        # 510 partidos de Serie A desde 2025-26
+        jr=[[1,0,0.45,0.12,0,0.12,-0.11,0.11,0,0.12],[0,1,0,0.53,0.08,0.18,0,0,0,0],[0.45,0,1,0,0.58,0,0.24,0,0,0.08],[0.12,0.53,0,1,0,0.63,-0.15,0.29,0,0],[0,0.08,0.58,0,1,0,0.47,0,0,0],[0.12,0.18,0,0.63,0,1,-0.12,0.49,0,-0.1],[-0.11,0,0.24,-0.15,0.47,-0.12,1,0,0,0],[0.11,0,0,0.29,0,0.49,0,1,0,0],[0,0,0,0,0,0,0,0,1,0.11],[0.12,0,0.08,0,0,-0.1,0,0,0.11,1]]),
 }
 
 
 def cfg(k):
     c = copy.deepcopy(LIGAS[k]); c['k'] = k
+    # mínimo para dar veredicto en más/menos de 2.5 (o) y ambos anotan (b); 2 = nunca
+    c['ver'] = c.get('ver') or {'o': .595, 'b': .595}
     c['pri25'] = {t: {'a': -.28, 'd': .27} for t in c['asc25']}
     return c
 
 
 def js(c):
     """Lo que necesita el código de la página (var LIGA)."""
-    d = {k: c[k] for k in ('k', 'n', 'nl', 'corto', 'kit', 'sig', 'cl', 'jr', 'fantasy', 'pri25')}
+    d = {k: c[k] for k in ('k', 'n', 'nl', 'corto', 'kit', 'sig', 'cl', 'jr', 'fantasy', 'pri25', 'ver')}
     d['ligas'] = [[o['app'], ('' if not c['sub'] else '../') + (o['sub'] + '/' if o['sub'] else ('' if c['sub'] else './')), k == c['k']] for k, o in LIGAS.items()]
     return d

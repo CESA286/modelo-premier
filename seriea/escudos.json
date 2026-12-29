@@ -1,0 +1,129 @@
+{
+ "claro": {
+  "ATA": "https://a.espncdn.com/i/teamlogos/soccer/500/105.png",
+  "BOL": "https://a.espncdn.com/i/teamlogos/soccer/500/107.png",
+  "CAG": "https://a.espncdn.com/i/teamlogos/soccer/500/2925.png",
+  "COM": "https://a.espncdn.com/i/teamlogos/soccer/500/2572.png",
+  "FIO": "https://a.espncdn.com/i/teamlogos/soccer/500/109.png",
+  "FRO": "https://a.espncdn.com/i/teamlogos/soccer/500/4057.png",
+  "GEN": "https://a.espncdn.com/i/teamlogos/soccer/500/3263.png",
+  "INT": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png",
+  "JUV": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+  "LAZ": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
+  "LEC": "https://a.espncdn.com/i/teamlogos/soccer/500/113.png",
+  "MIL": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
+  "MON": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+  "NAP": "https://a.espncdn.com/i/teamlogos/soccer/500/114.png",
+  "PAR": "https://a.espncdn.com/i/teamlogos/soccer/500/115.png",
+  "ROM": "https://a.espncdn.com/i/teamlogos/soccer/500/104.png",
+  "SAS": "https://a.espncdn.com/i/teamlogos/soccer/500/3997.png",
+  "TOR": "https://a.espncdn.com/i/teamlogos/soccer/500/239.png",
+  "UDI": "https://a.espncdn.com/i/teamlogos/soccer/500/118.png",
+  "VEN": "https://a.espncdn.com/i/teamlogos/soccer/500/17530.png",
+  "_LIGA": "https://a.espncdn.com/i/leaguelogos/soccer/500-dark/12.png"
+ },
+ "colores": {
+  "ATA": [
+   "#1157bf",
+   "#ffffff"
+  ],
+  "BOL": [
+   "#04043d",
+   "#ffffff"
+  ],
+  "CAG": [
+   "#282846",
+   "#ffffff"
+  ],
+  "COM": [
+   "#4169E1",
+   "#FFFFFF"
+  ],
+  "FIO": [
+   "#4c1d84",
+   "#ffffff"
+  ],
+  "FRO": [
+   "#FACF08",
+   "#ffffff"
+  ],
+  "GEN": [
+   "#08305d",
+   "#ffffff"
+  ],
+  "INT": [
+   "#00239c",
+   "#ffffff"
+  ],
+  "JUV": [
+   "#000000",
+   "#E8A2B0"
+  ],
+  "LAZ": [
+   "#74bde7",
+   "#FFFFFF"
+  ],
+  "LEC": [
+   "#FCED0B",
+   "#08305d"
+  ],
+  "MIL": [
+   "#e4002b",
+   "#ffffff"
+  ],
+  "MON": [
+   "#C8142F",
+   "#ffffff"
+  ],
+  "NAP": [
+   "#0677d2",
+   "#ffffff"
+  ],
+  "PAR": [
+   "#19161D",
+   "#ffdd30"
+  ],
+  "ROM": [
+   "#990a2c",
+   "#F5F3E5"
+  ],
+  "SAS": [
+   "#0fa653",
+   "#ADAEB0"
+  ],
+  "TOR": [
+   "#9f0000",
+   "#ffffff"
+  ],
+  "UDI": [
+   "#19161D",
+   "#0F1C3F"
+  ],
+  "VEN": [
+   "#000000",
+   "#ffffff"
+  ]
+ },
+ "oscuro": {
+  "ATA": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/105.png",
+  "BOL": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/107.png",
+  "CAG": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/2925.png",
+  "COM": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/2572.png",
+  "FIO": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/109.png",
+  "FRO": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/4057.png",
+  "GEN": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/3263.png",
+  "INT": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/110.png",
+  "JUV": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/111.png",
+  "LAZ": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/112.png",
+  "LEC": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/113.png",
+  "MIL": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/103.png",
+  "MON": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/4007.png",
+  "NAP": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/114.png",
+  "PAR": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/115.png",
+  "ROM": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/104.png",
+  "SAS": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/3997.png",
+  "TOR": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/239.png",
+  "UDI": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/118.png",
+  "VEN": "https://a.espncdn.com/i/teamlogos/soccer/500-dark/17530.png"
+ }
+}

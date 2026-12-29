@@ -61,8 +61,8 @@ def main():
         r = [c for c in P[k] if T(c['c'].replace(' ', 'T') + ':00-06:00') < F[k][1]][-1:] or [P[k][-1]]; r = r[0]; x, y = G[k]; res = 0 if x > y else 1 if x == y else 2; p = r['p']
         f = max(range(3), key=lambda i: p[i]); ok += f == res; (bien if f == res else mal).append((p[f], k, f, x, y))
         if r['o'][0]: nc += 1; cs += min(range(3), key=lambda i: r['o'][i]) == res
-        for v, q, s in ((vo, p[3], x + y > 2), (vb, p[4], x > 0 and y > 0)):
-            if max(q, 1 - q) >= .595: v[1] += 1; v[0] += (q >= .5) == s
+        for v, q, s, mi in ((vo, p[3], x + y > 2, LG['ver']['o']), (vb, p[4], x > 0 and y > 0, LG['ver']['b'])):
+            if max(q, 1 - q) >= mi: v[1] += 1; v[0] += (q >= .5) == s
         pm = [z for z in R if z.get('tp') == 'pm' and (z['h'], z['a']) == k]
         if pm and 'gTo1.5' in pm[-1]['q'] and 'gTo3.5' in pm[-1]['q']:
             a, b = pm[-1]['q']['gTo1.5'][0], 1 - pm[-1]['q']['gTo3.5'][0]

@@ -195,7 +195,7 @@ try:
     n = n[:k] + '\nvar LIGA=' + json.dumps(ligas.js(LG), ensure_ascii=False, separators=(',', ':')) + ';\nvar PM=' + json.dumps(pm, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';\nvar REG=' + json.dumps(reg, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';\nvar EQ=' + (eq or 'null') + ';\nvar HM=' + (hm or 'null') + ';\n' + leer('app.js').replace('/*EQUIPOS*/', leer('equipos.js')).replace('/*BOLETO*/', leer('junta.js') + leer('boleto.js') + leer('mejor.js') + leer('poly.js') + leer('veredictos.js') + leer('registro.js')) + n[k:]
     n = n.replace('>VALOR<', '>Paga más<')
     n = n.replace('</head>', '<link rel="preload" href="' + raiz + 'fuentes/sofia-sans.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="' + raiz + 'diseno/estilo.css?v=' + v + '">\n</head>', 1)
-    n = n.replace('<html lang="es">', '<html lang="es" class="boot">', 1).replace('content="#0d1117"', 'content="#1f2124"', 1)
+    n = n.replace('<html lang="es">', '<html lang="es" class="boot' + (' logoc' if LG.get('logo_color') else '') + '">', 1).replace('content="#0d1117"', 'content="#1f2124"', 1)
     h = n
 except Exception as ex:
     print('Aviso: no se pudo aplicar el diseño nuevo; se deja el anterior:', ex)
