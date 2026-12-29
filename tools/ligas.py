@@ -3,8 +3,9 @@ Uso: from ligas import cfg; L = cfg('laliga')"""
 import copy
 
 COPAS_UEFA = {'UEFA Champions League': 'Champions', 'UEFA Europa League': 'Europa League', 'UEFA Conference League': 'Conference',
-              'UEFA Europa Conference League': 'Conference', 'UEFA Super Cup': 'Supercopa de Europa'}
-SIG_UEFA = {'Champions': 'CH', 'Europa League': 'EL', 'Conference': 'CO', 'Supercopa de Europa': 'SC'}
+              'UEFA Europa Conference League': 'Conference', 'UEFA Super Cup': 'Supercopa de Europa', 'UEFA Champions League Qualifying': 'Champions',
+              'UEFA Europa League Qualifying': 'Europa League', 'UEFA Conference League Qualifying': 'Conference', 'FIFA Intercontinental Cup': 'Intercontinental'}
+SIG_UEFA = {'Champions': 'CH', 'Europa League': 'EL', 'Conference': 'CO', 'Supercopa de Europa': 'SC', 'Intercontinental': 'IC'}
 CL_UEFA = {'Champions': 2, 'Europa League': 2310, 'Conference': 20296}
 
 LIGAS = {
@@ -93,6 +94,25 @@ LIGAS = {
                  SGE=['#17181a', '#E1000F'], SVW=['#1D9053', '#FFFFFF'], TSG=['#1C63B7', '#FFFFFF'], VFB=['#FFFFFF', '#E32219']),
         # 405 partidos de Bundesliga desde 2025-26
         jr=[[1,0,0.53,0,0.18,0,-0.1,0,0,0.1],[0,1,0,0.63,0,0.27,0,0,0,0],[0.53,0,1,0,0.62,0,0.14,-0.1,0,0],[0,0.63,0,1,0,0.61,0,0.2,0.07,-0.1],[0.18,0,0.62,0,1,0,0.41,-0.1,0,0],[0,0.27,0,0.61,0,1,-0.09,0.45,0.08,-0.11],[-0.1,0,0.14,0,0.41,-0.09,1,0.09,0,-0.07],[0,0,-0.1,0.2,-0.1,0.45,0.09,1,0.1,0],[0,0,0,0.07,0,0.08,0,0.1,1,0.14],[0.1,0,0,-0.1,0,-0.11,-0.07,0,0.14,1]]),
+    'ligue1': dict(
+        n='Ligue 1', nl='Ligue 1', espn='fra.1', csv='F1_2627.csv', fantasy=False, sub='ligue1', app='Ligue 1', icono_txt='Modelo Ligue 1',
+        e2c={'MNS': 'LMS', 'RCL': 'LEN', 'LILL': 'LIL', 'LYON': 'LYO', 'OLM': 'MAR', 'NICE': 'NIC', 'PAR': 'PFC', 'TRY': 'TRO'},
+        fd={'Ajaccio': 'AJA', 'Angers': 'ANG', 'Auxerre': 'AUX', 'Brest': 'BRE', 'Clermont': 'CLE', 'Le Havre': 'HAC', 'Le Mans': 'LMS', 'Lens': 'LEN', 'Lille': 'LIL', 'Lorient': 'LOR', 'Lyon': 'LYO',
+            'Marseille': 'MAR', 'Metz': 'MET', 'Monaco': 'MON', 'Montpellier': 'MPL', 'Nantes': 'NAN', 'Nice': 'NIC', 'Paris FC': 'PFC', 'Paris SG': 'PSG', 'Reims': 'REI', 'Rennes': 'REN',
+            'St Etienne': 'STE', 'Strasbourg': 'STR', 'Toulouse': 'TOU', 'Troyes': 'TRO'},
+        comp={'French Ligue 1': 'Ligue 1', 'Ligue 1': 'Ligue 1', 'Coupe de France': 'Copa de Francia', 'French Coupe de France': 'Copa de Francia', 'French Trophee des Champions': 'Supercopa de Francia', **COPAS_UEFA},
+        sig={'Copa de Francia': 'CF', 'Supercopa de Francia': 'SF', **SIG_UEFA}, cl={'Ligue 1': 9, 'Copa de Francia': 182, **CL_UEFA},
+        pm=('ligue-1', 'fl1'), asc25=['LOR', 'PFC', 'MET'],
+        nom=[('angers', 'ANG'), ('auxerre', 'AUX'), ('brest', 'BRE'), ('havre', 'HAC'), ('le mans', 'LMS'), ('lens', 'LEN'), ('lille', 'LIL'), ('lorient', 'LOR'), ('lyon', 'LYO'), ('marseille', 'MAR'),
+             ('monaco', 'MON'), ('nice', 'NIC'), ('paris fc', 'PFC'), ('saint-germain', 'PSG'), ('saint germain', 'PSG'), ('rennais', 'REN'), ('rennes', 'REN'), ('strasbourg', 'STR'), ('toulouse', 'TOU'), ('troyes', 'TRO')],
+        nb=dict(ANG='Angers', AUX='Auxerre', BRE='Brest', HAC='Le Havre', LEN='Lens', LIL='Lille', LMS='Le Mans', LOR='Lorient', LYO='Lyon', MAR='Marsella', MON='Mónaco', NIC='Niza', PFC='Paris FC', PSG='PSG',
+                REN='Rennes', STR='Estrasburgo', TOU='Toulouse', TRO='Troyes'),
+        corto=dict(PSG='PSG'),
+        kit=dict(ANG=['#17181a', '#FFFFFF'], AUX=['#1B5FB5', '#FFFFFF'], BRE=['#E30613', '#FFFFFF'], HAC=['#6FB1E4', '#0B2F5B'], LMS=['#C8102E', '#FFD200'], LEN=['#FFD200', '#C8102E'], LIL=['#D4101E', '#22335A'],
+                 LOR=['#F58220', '#17181a'], LYO=['#1A4AA0', '#DA291C'], MAR=['#2FAEE0', '#FFFFFF'], MON=['#E4002B', '#FFFFFF'], NIC=['#C8102E', '#17181a'], PFC=['#21409A', '#FFFFFF'], PSG=['#0C4A86', '#DA291C'],
+                 REN=['#D50F1F', '#17181a'], STR=['#0072CE', '#FFFFFF'], TOU=['#6E2C8B', '#FFFFFF'], TRO=['#0B5CB8', '#FFFFFF']),
+        # 405 partidos de Ligue 1 desde 2025-26
+        jr=[[1,0.11,0.5,0.08,0.13,0.15,-0.19,0.1,0,0.12],[0.11,1,0.1,0.57,0.17,0.28,0.15,0,0,0],[0.5,0.1,1,0,0.61,0,0.14,0,0,0],[0.08,0.57,0,1,0,0.64,0,0.23,0,0],[0.13,0.17,0.61,0,1,0,0.46,0,0,0],[0.15,0.28,0,0.64,0,1,-0.12,0.45,0,-0.1],[-0.19,0.15,0.14,0,0.46,-0.12,1,0.11,0,-0.09],[0.1,0,0,0.23,0,0.45,0.11,1,0,0],[0,0,0,0,0,0,0,0,1,0.13],[0.12,0,0,0,0,-0.1,-0.09,0,0.13,1]]),
 }
 
 
