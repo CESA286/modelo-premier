@@ -90,8 +90,8 @@ function pestanas(sec,gr,antes){var bar=el('div','pst'),ps=[];bar.setAttribute('
 /* ================= PARTIDO ================= */
 var vp=$('v-partido'),mh=el('div');mh.id='mh';vp.insertBefore(mh,vp.firstChild);
 var aj=carta('home');aj.querySelector('h2').textContent='Cambiar equipos y ajustes';
-var bolP=el('div','bolp'),pmC=el('div','card','<h2>Cómo se mueve el mercado</h2><div></div>'),pmL=el('div','card','<h2>Precios de Polymarket</h2><div></div>'),polyP=null;
-var verP=pestanas(vp,[['Resumen',['keys',pmC,'injH','home'],2],['Boleto',[bolP]],['Alineaciones',['pitch']],['Forma',['frmH','tcmp','th2h','pcmpT1']],['Jugadores',['tgsH','tProps','chBox']],['Mercados',['tou','tah','hm','t1x2','thtR','tcT','tShots','tkT']],['Cuotas',['oddsCmp',pmL,'cbOut']]],[mh]);
+var anP=el('div','anx'),anL=el('div','anx'),cpL=el('div','anx'),analizaP=null,bolP=el('div','bolp'),pmC=el('div','card','<h2>Cómo se mueve el mercado</h2><div></div>'),pmL=el('div','card','<h2>Precios de Polymarket</h2><div></div>'),polyP=null;
+var verP=pestanas(vp,[['Resumen',['keys',pmC,'injH','home'],2],['Boleto',[bolP]],['Analizar',[anP]],['Alineaciones',['pitch']],['Forma',['frmH','tcmp','th2h','pcmpT1']],['Jugadores',['tgsH','tProps','chBox']],['Mercados',['tou','tah','hm','t1x2','thtR','tcT','tShots','tkT']],['Cuotas',['oddsCmp',pmL,'cbOut']]],[mh]);
 /* verdadero si, en la prueba hacia atrás, seguir al modelo en ese mercado no dio una ganancia clara */
 function sinGan(k){var m=HM&&HM.m&&HM.m[k];return !m||m.r-m.e<=0}
 var ult='',sigueP=0,boletoP=null;
@@ -103,8 +103,8 @@ function partido(){var r=CURM,h=r.h,a=r.a,mk=r.mk,p=par(h,a),R=D.documentElement
  var vec=fj?vecinos(fj.j):null,vi=vec?vec.map(function(f){return f.h+f.a}).indexOf(h+a):-1;var nuevo=h+a!==ult;ult=h+a;var pos=function(t){return TAB[t]?TAB[t].pos+'.º con '+TAB[t].all.Pts+' puntos':''};
  mh.innerHTML='<div class="mtop"><button class="ic volver" aria-label="Volver a la jornada">'+FLI+'</button><span>'+(fj?'Jornada '+fj.j+', '+w.dia.toLowerCase()+(w.h?', '+w.h.replace('Hora','hora'):''):'Partido sin fecha cargada')+'</span>'+(vec?'<span class="vec"><button class="ic" data-ve="-1" aria-label="Partido anterior"'+(vi<1?' disabled':'')+'>'+FLI+'</button><small>'+(vi+1)+' de '+vec.length+'</small><button class="ic" data-ve="1" aria-label="Partido siguiente"'+(vi>=vec.length-1?' disabled':'')+'>'+FL+'</button></span>':'')+'</div><div class="duo"><div><button class="ir" data-eq="'+h+'">'+crest(h,54)+'<strong>'+NAMES[h]+'</strong><small>'+pos(h)+'</small></button></div><div><button class="ir" data-eq="'+a+'">'+crest(a,54)+'<strong>'+NAMES[a]+'</strong><small>'+pos(a)+'</small></button></div></div>'+franja(mk,p,nuevo?'abre':'')+
   '<div class="ver"><h1 class="tt1">'+j.t+'</h1><p>'+j.s+'</p></div><dl class="vds">'+vCaja(mk.over(mk.tot,2.5),'o')+vCaja(mk.btts,'b')+vCajaS(mk)+'</dl><dl class="dts"><div><dt>Marcador típico</dt><dd>'+e.sc+'</dd></div><div><dt>Goles esperados</dt><dd>'+fmt(r.lh,1)+' – '+fmt(r.la,1)+'</dd></div></dl>'+v;
- if(nuevo&&!sigueP)verP(0);sigueP=0;if(boletoP)boletoP(nuevo);if(polyP)polyP();bordes()}
-mh.addEventListener('click',function(e){var ve_=e.target.closest('[data-ve]');if(ve_){var F=upcoming().filter(function(f){return f.h===CURM.h&&f.a===CURM.a})[0],V=vecinos(F.j),n=V[V.indexOf(F)+ +ve_.dataset.ve];if(n){$('home').value=n.h;$('away').value=n.a;sigueP=1;resetAdj();calc();var b=mh.querySelector('[data-ve="'+ve_.dataset.ve+'"]');if(b&&!b.disabled)b.focus()}return}var q=e.target.closest('[data-eq]');if(q){$('tmSel').value=q.dataset.eq;renderTeam();go('equipos');scrollTo(0,0);return}if(e.target.closest('.volver')){if(history.state&&history.state.d)history.back();else go('jornada')}else if(e.target.closest('.val'))verP(6)});
+ if(nuevo&&!sigueP)verP(0);sigueP=0;if(boletoP){boletoP(nuevo);if(analizaP)analizaP(nuevo)};if(polyP)polyP();bordes()}
+mh.addEventListener('click',function(e){var ve_=e.target.closest('[data-ve]');if(ve_){var F=upcoming().filter(function(f){return f.h===CURM.h&&f.a===CURM.a})[0],V=vecinos(F.j),n=V[V.indexOf(F)+ +ve_.dataset.ve];if(n){$('home').value=n.h;$('away').value=n.a;sigueP=1;resetAdj();calc();var b=mh.querySelector('[data-ve="'+ve_.dataset.ve+'"]');if(b&&!b.disabled)b.focus()}return}var q=e.target.closest('[data-eq]');if(q){$('tmSel').value=q.dataset.eq;renderTeam();go('equipos');scrollTo(0,0);return}if(e.target.closest('.volver')){if(history.state&&history.state.d)history.back();else go('jornada')}else if(e.target.closest('.val'))verP(7)});
 luHz=function(){var b=$('v-partido').clientWidth;return(b?b-80:Math.min(innerWidth,1200)-60)>=520};
 var rm0=renderMatch;renderMatch=function(){rm0();partido()};
 /* las claves no repiten lo que ya dice la cabecera del partido */
@@ -124,7 +124,7 @@ function equipo(){var t=$('tmSel').value;ve.style.setProperty('--kt',kits(t)[0])
 var rt0=renderTeam;renderTeam=function(){rt0();equipo()};$('tmSel').addEventListener('change',equipo);
 /* ================= TABLA, HISTÓRICO, APUESTAS, MODELO ================= */
 function titulo(v,t){var e=el('div','enc','<h1 class="tt1">'+t+'</h1>');$(v).insertBefore(e,$(v).firstChild);return e}
-pestanas($('v-liga'),[['Clasificación',['tLiga']],['Final de temporada',['tProj','scat'],2],['Goleadores',['tGol','tAsi'],2],['Goles y tiros',['tRG','tShL','cmpT1']],['Árbitros',['tRef']]],[titulo('v-liga','Tabla')]);
+pestanas($('v-liga'),[['Clasificación',['tLiga']],['Analizador',[anL]],['Comparar equipos',[EQ?cpL:0]],['Final de temporada',['tProj','scat'],2],['Goleadores',['tGol','tAsi'],2],['Goles y tiros',['tRG','tShL','cmpT1']],['Árbitros',['tRef']]],[titulo('v-liga','Tabla')]);
 var hmC=el('div','card'),rgC=el('div','card'),glC=el('div','card','<h2>Goles y ambos anotan</h2><div></div>');
 pestanas($('v-historico'),[['Aciertos',['tTr',glC],2],['Por mercado',[hmC]],['Registro real',[rgC]],['La liga en números',['tHL','tHS','tHP','tHPos'],2]],[titulo('v-historico','Histórico')]);
 titulo('v-apuestas','Apuestas');[].forEach.call($('v-apuestas').querySelectorAll('.note'),function(n){n.innerHTML=n.innerHTML.replace('en la pestaña Partido pulsa','abre un partido, entra en Cuotas y pulsa')});
