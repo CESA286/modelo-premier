@@ -150,7 +150,7 @@ ul.clean{margin:0;padding-left:18px;color:var(--ink2)}ul.clean li{margin:2px 0}
 .guide p,.guide li{color:var(--ink2)}.guide b{color:var(--ink)}
 </style>
 <link rel="preload" href="../fuentes/sofia-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../diseno/estilo.css?v=339c7054">
+<link rel="stylesheet" href="../diseno/estilo.css?v=e65d1d64">
 </head>
 <body>
 <header class="sup"><div class="lg0" data-logo></div><b>Modelo Bundesliga</b><span id="supF"></span></header>
@@ -158,7 +158,7 @@ ul.clean{margin:0;padding-left:18px;color:var(--ink2)}ul.clean li{margin:2px 0}
 <button data-v="jornada" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Jornada</button>
 <button data-v="boleto"><span class="icb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 8.500V6.500a1.500 1.500 0 0 1 1.500-1.500h14a1.500 1.500 0 0 1 1.500 1.500v2a3.500 3.500 0 0 0 0 7v2a1.500 1.500 0 0 1-1.500 1.500H5a1.500 1.500 0 0 1-1.500-1.500v-2a3.500 3.500 0 0 0 0-7zM14.500 8.500v1.500M14.500 14v1.500"/></svg><i id="bolN" hidden></i></span>Boleto</button>
 <button data-v="equipos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 19.5 6v6c0 4.3-3 7.300-7.500 8.800C7.500 19.300 4.500 16.300 4.500 12V6z"/></svg>Equipos</button>
-<button data-v="liga"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Tabla</button>
+<button data-v="liga"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Liga</button>
 <button data-v="historico" class="solo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 12a8.500 8.500 0 1 0 2.700-6.200L3.500 8.300M3.500 3.800v4.500H8M12 7.500V12l3 2"/></svg>Histórico</button>
 <button data-v="apuestas" class="solo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.500h14v17l-2.300-1.600-2.400 1.600-2.300-1.600-2.300 1.600-2.400-1.600L5 20.500zM9 8.500h6M9 12.500h6"/></svg>Apuestas</button>
 <button data-v="modelo" class="solo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>Modelo</button>
@@ -1540,7 +1540,7 @@ function pestanas(sec,gr,antes){var bar=el('div','pst'),ps=[];bar.setAttribute('
 var vp=$('v-partido'),mh=el('div');mh.id='mh';vp.insertBefore(mh,vp.firstChild);
 var aj=carta('home');aj.querySelector('h2').textContent='Cambiar equipos y ajustes';
 var anP=el('div','anx'),anL=el('div','anx'),cpL=el('div','anx'),analizaP=null,bolP=el('div','bolp'),pmC=el('div','card','<h2>Cómo se mueve el mercado</h2><div></div>'),pmL=el('div','card','<h2>Precios de Polymarket</h2><div></div>'),polyP=null;
-var verP=pestanas(vp,[['Resumen',['keys',pmC,'injH','home'],2],['Boleto',[bolP]],['Analizar',[anP]],['Alineaciones',['pitch']],['Forma',['frmH','tcmp','th2h','pcmpT1']],['Jugadores',['tgsH','tProps','chBox']],['Mercados',['tou','tah','hm','t1x2','thtR','tcT','tShots','tkT']],['Cuotas',['oddsCmp',pmL,'cbOut']]],[mh]);
+var verP=pestanas(vp,[['Resumen',['keys',pmC,'injH','home'],2],['Boleto',[bolP]],['Analizar',[anP]],['Alineaciones',['pitch']],['Forma',['frmH','tcmp','th2h']],['Jugadores',['tgsH','tProps','chBox']],['Mercados',['tou','tah','hm','t1x2','thtR','tcT','tShots','tkT']],['Cuotas',['oddsCmp',pmL,'cbOut']]],[mh]);
 /* verdadero si, en la prueba hacia atrás, seguir al modelo en ese mercado no dio una ganancia clara */
 function sinGan(k){var m=HM&&HM.m&&HM.m[k];return !m||m.r-m.e<=0}
 var ult='',sigueP=0,boletoP=null;
@@ -1673,7 +1673,7 @@ function equipo(){var t=$('tmSel').value;ve.style.setProperty('--kt',kits(t)[0])
 var rt0=renderTeam;renderTeam=function(){rt0();equipo()};$('tmSel').addEventListener('change',equipo);
 /* ================= TABLA, HISTÓRICO, APUESTAS, MODELO ================= */
 function titulo(v,t){var e=el('div','enc','<h1 class="tt1">'+t+'</h1>');$(v).insertBefore(e,$(v).firstChild);return e}
-pestanas($('v-liga'),[['Clasificación',['tLiga']],['Analizador',[anL]],['Comparar equipos',[EQ?cpL:0]],['Final de temporada',['tProj','scat'],2],['Goleadores',['tGol','tAsi'],2],['Goles y tiros',['tRG','tShL','cmpT1']],['Árbitros',['tRef']]],[titulo('v-liga','Tabla')]);
+pestanas($('v-liga'),[['Clasificación',['tLiga']],['Analizador',[anL]],['Comparar tablas',['cmpT1']],['Comparar equipos',[EQ?cpL:0]],['Final de temporada',['tProj','scat'],2],['Goleadores',['tGol','tAsi'],2],['Goles y tiros',['tRG','tShL']],['Árbitros',['tRef']]],[titulo('v-liga','Liga')]);
 var hmC=el('div','card'),rgC=el('div','card'),glC=el('div','card','<h2>Goles y ambos anotan</h2><div></div>');
 pestanas($('v-historico'),[['Aciertos',['tTr',glC],2],['Por mercado',[hmC]],['Registro real',[rgC]],['La liga en números',['tHL','tHS','tHP','tHPos'],2]],[titulo('v-historico','Histórico')]);
 titulo('v-apuestas','Apuestas');[].forEach.call($('v-apuestas').querySelectorAll('.note'),function(n){n.innerHTML=n.innerHTML.replace('en la pestaña Partido pulsa','abre un partido, entra en Cuotas y pulsa')});
@@ -1897,7 +1897,7 @@ function comparar(a,b,S){PC={};var sa=S.cs==='l'?'h':S.cs,sb=S.cs==='l'?'a':S.cs
  return h+'<div class="dosc"><section class="card"><h2>En la tabla</h2>'+cab+filaCp('Lugar',{v:A.r,r:0},{v:B.r,r:0},0,'.º',-1)+filaCp('Puntos por partido',n0(A.pt/A.n),n0(B.pt/B.n),2,'',1)+(S.cs==='t'?filaCp('Puntos',n0(A.pt),n0(B.pt),0,'',1):'')+filaCp('Partidos ganados',n0(100*A.g/A.n),n0(100*B.g/B.n),0,'%',1)+filaCp('Diferencia de goles',{v:A.dg,r:0},{v:B.dg,r:0},0,'',1)+'<div class="cpf">'+gfm(a,sa)+'<span class="cpn">Últimos 5</span>'+gfm(b,sb)+'</div></section>'+
   GR.map(function(g){return '<section class="card"><h2>'+g[0]+'</h2>'+cab+g[1].map(function(s){return filaCp(s[0],puesto(s[1],s[4],a,sa),puesto(s[1],s[4],b,sb),s[2],s[3],s[4])}).join('')+'</section>'}).join('')+'</div>'}
 /* ---- dentro del partido ---- */
-var SP={v:'a',k:'g',s:'o',l:2.5,tp:'t',ra:'10',q:'t',sh:'h',sa:'a',cs:'l',cm:'f'},aP=el('div');anP.appendChild(aP);
+var SP={v:'a',k:'g',s:'o',l:2.5,tp:'t',ra:'10',q:'t',sh:'h',sa:'a',cs:'l',cm:'f'},aP=el('div'),tC=carta('pcmpT1');anP.appendChild(aP);tC.classList.remove('mt');tC.classList.add('oculto');anP.appendChild(tC);
 var QP={t:['t','t'],h:['f','c'],a:['c','f'],u:['f','f']};
 function l0P(){SP.l=linea0(SP.k,SP.q==='t'?'t':'f',SP.q==='h'?'h':SP.q==='a'?'a':'t',SP.tp)}
 function modelo(h,a){var f=est(SP.k)[3],ya=S26.some(function(m){return m[1]===h&&m[2]===a});if(ya)return '';if(!f||SP.tp!=='t')return '<p class="tiny muted anno">El modelo no calcula '+(f?'los tiempos por separado':'esta estadística')+': aquí solo hay historial.</p>';
@@ -1908,7 +1908,8 @@ function modelo(h,a){var f=est(SP.k)[3],ya=S26.some(function(m){return m[1]===h&
  var nv=nivel(famL({f:f,c:W[0]+o+SP.l}));return r+'<p class="tiny muted">Tócalo para meterlo a tu boleto.'+(nv===1?' Ojo: en este mercado el modelo casi no distingue un partido de otro.':'')+'</p></div>'}
 function tarj(t,q,si,id){var L=lista(t,SP.k,q,si,SP.ra,SP.tp),p=tasa(L,SP.l,SP.s),n=tasa(normal(SP.k,q,si,SP.tp),SP.l,SP.s),k=Math.round(p*L.length);
  return '<section class="card anc"><h2>'+crest(t,26)+'<span>'+NAMES[t]+'<small>'+est(SP.k)[1]+' '+(q==='t'?'en sus partidos':NQ[q])+NS[si]+'</small></span></h2>'+sg3(id,SI,si,'Partidos de '+NAMES[t],'anto')+'<div class="anr"><b>'+pl(p)+'</b><span>'+(L.length?k+' de '+L.length:'Sin partidos')+'<small>Promedio '+(L.length?fmt(med(L),est(SP.k)[4]>1?0:1):'–')+'</small></span></div>'+barra(p,n)+'<p class="tiny muted anno">La raya es lo normal en la liga: '+pl(n)+'.</p>'+celdas(L,SP)+'</section>'}
-function pintaP(){if(!CURM)return;var h=CURM.h,a=CURM.a,s=sg3('v',[['a','Analizador'],['c','Comparar equipos']],SP.v,'Vista','anto');
+function pintaP(){if(!CURM)return;var h=CURM.h,a=CURM.a,s=sg3('v',[['a','Analizador'],['t','Comparar tablas'],['c','Comparar equipos']],SP.v,'Vista','anto anv');tC.classList.toggle('oculto',SP.v!=='t');
+ if(SP.v==='t'){aP.innerHTML=s;bordes();return}
  if(SP.v==='c'){aP.innerHTML=s+(EQ?comparar(h,a,SP):'<p class="muted">Faltan los datos de equipos.</p>');bordes();return}
  var q=QP[SP.q];aP.innerHTML=s+'<div class="card anq">'+controles(SP)+sg3('q',[['t','Total'],['h',corto(h)],['a',corto(a)],['u','Cada uno']],SP.q,'De quién','anto anqq')+'</div>'+modelo(h,a)+'<div class="dosc">'+tarj(h,q[0],SP.sh,'sh')+tarj(a,q[1],SP.sa,'sa')+'</div><p class="note mt">El historial cuenta lo que pasó, no lo que va a pasar. En 1,139 partidos de Premier, cuando los últimos 10 daban 80% o más en más de 2.5 goles, pasó el 54%. El modelo acertó mejor en los 15 mercados que comparé.</p>';
  marcaB();bordes()}

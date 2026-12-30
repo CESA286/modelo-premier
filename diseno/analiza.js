@@ -53,7 +53,7 @@ function comparar(a,b,S){PC={};var sa=S.cs==='l'?'h':S.cs,sb=S.cs==='l'?'a':S.cs
  return h+'<div class="dosc"><section class="card"><h2>En la tabla</h2>'+cab+filaCp('Lugar',{v:A.r,r:0},{v:B.r,r:0},0,'.º',-1)+filaCp('Puntos por partido',n0(A.pt/A.n),n0(B.pt/B.n),2,'',1)+(S.cs==='t'?filaCp('Puntos',n0(A.pt),n0(B.pt),0,'',1):'')+filaCp('Partidos ganados',n0(100*A.g/A.n),n0(100*B.g/B.n),0,'%',1)+filaCp('Diferencia de goles',{v:A.dg,r:0},{v:B.dg,r:0},0,'',1)+'<div class="cpf">'+gfm(a,sa)+'<span class="cpn">Últimos 5</span>'+gfm(b,sb)+'</div></section>'+
   GR.map(function(g){return '<section class="card"><h2>'+g[0]+'</h2>'+cab+g[1].map(function(s){return filaCp(s[0],puesto(s[1],s[4],a,sa),puesto(s[1],s[4],b,sb),s[2],s[3],s[4])}).join('')+'</section>'}).join('')+'</div>'}
 /* ---- dentro del partido ---- */
-var SP={v:'a',k:'g',s:'o',l:2.5,tp:'t',ra:'10',q:'t',sh:'h',sa:'a',cs:'l',cm:'f'},aP=el('div');anP.appendChild(aP);
+var SP={v:'a',k:'g',s:'o',l:2.5,tp:'t',ra:'10',q:'t',sh:'h',sa:'a',cs:'l',cm:'f'},aP=el('div'),tC=carta('pcmpT1');anP.appendChild(aP);tC.classList.remove('mt');tC.classList.add('oculto');anP.appendChild(tC);
 var QP={t:['t','t'],h:['f','c'],a:['c','f'],u:['f','f']};
 function l0P(){SP.l=linea0(SP.k,SP.q==='t'?'t':'f',SP.q==='h'?'h':SP.q==='a'?'a':'t',SP.tp)}
 function modelo(h,a){var f=est(SP.k)[3],ya=S26.some(function(m){return m[1]===h&&m[2]===a});if(ya)return '';if(!f||SP.tp!=='t')return '<p class="tiny muted anno">El modelo no calcula '+(f?'los tiempos por separado':'esta estadística')+': aquí solo hay historial.</p>';
@@ -64,7 +64,8 @@ function modelo(h,a){var f=est(SP.k)[3],ya=S26.some(function(m){return m[1]===h&
  var nv=nivel(famL({f:f,c:W[0]+o+SP.l}));return r+'<p class="tiny muted">Tócalo para meterlo a tu boleto.'+(nv===1?' Ojo: en este mercado el modelo casi no distingue un partido de otro.':'')+'</p></div>'}
 function tarj(t,q,si,id){var L=lista(t,SP.k,q,si,SP.ra,SP.tp),p=tasa(L,SP.l,SP.s),n=tasa(normal(SP.k,q,si,SP.tp),SP.l,SP.s),k=Math.round(p*L.length);
  return '<section class="card anc"><h2>'+crest(t,26)+'<span>'+NAMES[t]+'<small>'+est(SP.k)[1]+' '+(q==='t'?'en sus partidos':NQ[q])+NS[si]+'</small></span></h2>'+sg3(id,SI,si,'Partidos de '+NAMES[t],'anto')+'<div class="anr"><b>'+pl(p)+'</b><span>'+(L.length?k+' de '+L.length:'Sin partidos')+'<small>Promedio '+(L.length?fmt(med(L),est(SP.k)[4]>1?0:1):'–')+'</small></span></div>'+barra(p,n)+'<p class="tiny muted anno">La raya es lo normal en la liga: '+pl(n)+'.</p>'+celdas(L,SP)+'</section>'}
-function pintaP(){if(!CURM)return;var h=CURM.h,a=CURM.a,s=sg3('v',[['a','Analizador'],['c','Comparar equipos']],SP.v,'Vista','anto');
+function pintaP(){if(!CURM)return;var h=CURM.h,a=CURM.a,s=sg3('v',[['a','Analizador'],['t','Comparar tablas'],['c','Comparar equipos']],SP.v,'Vista','anto anv');tC.classList.toggle('oculto',SP.v!=='t');
+ if(SP.v==='t'){aP.innerHTML=s;bordes();return}
  if(SP.v==='c'){aP.innerHTML=s+(EQ?comparar(h,a,SP):'<p class="muted">Faltan los datos de equipos.</p>');bordes();return}
  var q=QP[SP.q];aP.innerHTML=s+'<div class="card anq">'+controles(SP)+sg3('q',[['t','Total'],['h',corto(h)],['a',corto(a)],['u','Cada uno']],SP.q,'De quién','anto anqq')+'</div>'+modelo(h,a)+'<div class="dosc">'+tarj(h,q[0],SP.sh,'sh')+tarj(a,q[1],SP.sa,'sa')+'</div><p class="note mt">El historial cuenta lo que pasó, no lo que va a pasar. En 1,139 partidos de Premier, cuando los últimos 10 daban 80% o más en más de 2.5 goles, pasó el 54%. El modelo acertó mejor en los 15 mercados que comparé.</p>';
  marcaB();bordes()}

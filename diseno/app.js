@@ -91,7 +91,7 @@ function pestanas(sec,gr,antes){var bar=el('div','pst'),ps=[];bar.setAttribute('
 var vp=$('v-partido'),mh=el('div');mh.id='mh';vp.insertBefore(mh,vp.firstChild);
 var aj=carta('home');aj.querySelector('h2').textContent='Cambiar equipos y ajustes';
 var anP=el('div','anx'),anL=el('div','anx'),cpL=el('div','anx'),analizaP=null,bolP=el('div','bolp'),pmC=el('div','card','<h2>Cómo se mueve el mercado</h2><div></div>'),pmL=el('div','card','<h2>Precios de Polymarket</h2><div></div>'),polyP=null;
-var verP=pestanas(vp,[['Resumen',['keys',pmC,'injH','home'],2],['Boleto',[bolP]],['Analizar',[anP]],['Alineaciones',['pitch']],['Forma',['frmH','tcmp','th2h','pcmpT1']],['Jugadores',['tgsH','tProps','chBox']],['Mercados',['tou','tah','hm','t1x2','thtR','tcT','tShots','tkT']],['Cuotas',['oddsCmp',pmL,'cbOut']]],[mh]);
+var verP=pestanas(vp,[['Resumen',['keys',pmC,'injH','home'],2],['Boleto',[bolP]],['Analizar',[anP]],['Alineaciones',['pitch']],['Forma',['frmH','tcmp','th2h']],['Jugadores',['tgsH','tProps','chBox']],['Mercados',['tou','tah','hm','t1x2','thtR','tcT','tShots','tkT']],['Cuotas',['oddsCmp',pmL,'cbOut']]],[mh]);
 /* verdadero si, en la prueba hacia atrás, seguir al modelo en ese mercado no dio una ganancia clara */
 function sinGan(k){var m=HM&&HM.m&&HM.m[k];return !m||m.r-m.e<=0}
 var ult='',sigueP=0,boletoP=null;
@@ -124,7 +124,7 @@ function equipo(){var t=$('tmSel').value;ve.style.setProperty('--kt',kits(t)[0])
 var rt0=renderTeam;renderTeam=function(){rt0();equipo()};$('tmSel').addEventListener('change',equipo);
 /* ================= TABLA, HISTÓRICO, APUESTAS, MODELO ================= */
 function titulo(v,t){var e=el('div','enc','<h1 class="tt1">'+t+'</h1>');$(v).insertBefore(e,$(v).firstChild);return e}
-pestanas($('v-liga'),[['Clasificación',['tLiga']],['Analizador',[anL]],['Comparar equipos',[EQ?cpL:0]],['Final de temporada',['tProj','scat'],2],['Goleadores',['tGol','tAsi'],2],['Goles y tiros',['tRG','tShL','cmpT1']],['Árbitros',['tRef']]],[titulo('v-liga','Tabla')]);
+pestanas($('v-liga'),[['Clasificación',['tLiga']],['Analizador',[anL]],['Comparar tablas',['cmpT1']],['Comparar equipos',[EQ?cpL:0]],['Final de temporada',['tProj','scat'],2],['Goleadores',['tGol','tAsi'],2],['Goles y tiros',['tRG','tShL']],['Árbitros',['tRef']]],[titulo('v-liga','Liga')]);
 var hmC=el('div','card'),rgC=el('div','card'),glC=el('div','card','<h2>Goles y ambos anotan</h2><div></div>');
 pestanas($('v-historico'),[['Aciertos',['tTr',glC],2],['Por mercado',[hmC]],['Registro real',[rgC]],['La liga en números',['tHL','tHS','tHP','tHPos'],2]],[titulo('v-historico','Histórico')]);
 titulo('v-apuestas','Apuestas');[].forEach.call($('v-apuestas').querySelectorAll('.note'),function(n){n.innerHTML=n.innerHTML.replace('en la pestaña Partido pulsa','abre un partido, entra en Cuotas y pulsa')});
