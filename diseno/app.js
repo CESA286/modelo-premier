@@ -168,6 +168,6 @@ oscuro.addEventListener('change',function(){renderJornada();calc();equipo()});
 var pp=pendientes().sort(function(a,b){return cuando(a).t-cuando(b).t});if(pp.length)$('jSel').value=pp[0].j;
 renderJornada();
 var est=nj.querySelector('.est');if(est&&!pp.some(function(f){return f.h===$('home').value&&f.a===$('away').value})){$('home').value=est.dataset.h;$('away').value=est.dataset.a;resetAdj();calc()}else calc();
-liga3();equipo();go(location.hash.slice(1)||'jornada',true);
+liga3();renderRG();renderCmp();equipo();go(location.hash.slice(1)||'jornada',true);
 D.documentElement.classList.remove('boot');
 })();

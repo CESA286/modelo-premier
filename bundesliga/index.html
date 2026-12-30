@@ -150,7 +150,7 @@ ul.clean{margin:0;padding-left:18px;color:var(--ink2)}ul.clean li{margin:2px 0}
 .guide p,.guide li{color:var(--ink2)}.guide b{color:var(--ink)}
 </style>
 <link rel="preload" href="../fuentes/sofia-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../diseno/estilo.css?v=e65d1d64">
+<link rel="stylesheet" href="../diseno/estilo.css?v=1dde8f2e">
 </head>
 <body>
 <header class="sup"><div class="lg0" data-logo></div><b>Modelo Bundesliga</b><span id="supF"></span></header>
@@ -2062,7 +2062,7 @@ oscuro.addEventListener('change',function(){renderJornada();calc();equipo()});
 var pp=pendientes().sort(function(a,b){return cuando(a).t-cuando(b).t});if(pp.length)$('jSel').value=pp[0].j;
 renderJornada();
 var est=nj.querySelector('.est');if(est&&!pp.some(function(f){return f.h===$('home').value&&f.a===$('away').value})){$('home').value=est.dataset.h;$('away').value=est.dataset.a;resetAdj();calc()}else calc();
-liga3();equipo();go(location.hash.slice(1)||'jornada',true);
+liga3();renderRG();renderCmp();equipo();go(location.hash.slice(1)||'jornada',true);
 D.documentElement.classList.remove('boot');
 })();
 window.__PL={P:function(){return P},PROJ:function(){return PROJ},TAB:function(){return TAB}};
