@@ -166,6 +166,8 @@ addEventListener('keydown',function(e){if(e.key==='Escape'&&act==='partido')go('
 oscuro.addEventListener('change',function(){renderJornada();calc();equipo()});
 /* ================= ARRANQUE ================= */
 var pp=pendientes().sort(function(a,b){return cuando(a).t-cuando(b).t});if(pp.length)$('jSel').value=pp[0].j;
+/* la jornada que se abre en «Cómo le fue» es la última que se jugó, no la de número más alto (hay partidos adelantados) */
+(function(){var ls=$('lastSel');if(!ls||!TRACK.length)return;var D0={};MATCHES.forEach(function(m){if(m[0]>=START)D0[m[1]+m[2]]=m[0]});var u=function(t){var L=t.m.map(function(m){return D0[m[0]+m[1]]||''}).sort();return L[L.length-1]||''},b=TRACK[TRACK.length-1];TRACK.forEach(function(t){if(u(t)>u(b))b=t});ls.value=b.j})();
 renderJornada();
 var est=nj.querySelector('.est');if(est&&!pp.some(function(f){return f.h===$('home').value&&f.a===$('away').value})){$('home').value=est.dataset.h;$('away').value=est.dataset.a;resetAdj();calc()}else calc();
 liga3();renderRG();renderCmp();equipo();go(location.hash.slice(1)||'jornada',true);
