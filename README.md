@@ -34,4 +34,5 @@ App web del modelo de probabilidades de la Premier League (Dixon-Coles + mercado
 ## Analizador y comparador
 
 - `diseno/analiza.js`: pestaña «Analizar» del partido y «Analizador» / «Comparar tablas» / «Comparar equipos» en la sección Liga (antes «Tabla»). «Comparar tablas» es la tarjeta de la app (`cmpT1` / `pcmpT1`), solo se mueve de sitio. Goles, córners, tarjetas, tiros y faltas salen de `MATCHES` + `STATS0` (desde 2022-23); lo demás, de ESPN (`EQ`, solo esta temporada). Solo partidos de liga.
+- `diseno/sofa.js`: en «Alineaciones», el widget oficial de Sofascore (gratis, para insertar). El usuario pega el enlace del partido; se guarda en `localStorage`. Solo se mira: no entra al modelo. Sofascore no ofrece API, así que no se leen sus datos.
 - El historial va siempre junto a la probabilidad del modelo. Prueba en 1,139 partidos de Premier (2023-26, últimos 10 en casa del local y 10 fuera del visitante): error (Brier) historial 0.2311, promedio de la liga 0.2355, modelo 0.2197; el modelo fue mejor en los 15 mercados. Con historial de 80% o más pasó el 78% (dijo 85%), y en más de 2.5 goles solo el 54% (48 casos).
